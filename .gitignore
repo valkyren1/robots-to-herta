@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+# Python
+__pycache__/
+*.pyc
+.venv/
+# KiCad backups / locks
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck
+# Secrets / local config
+.env
+*.key
+*.pem
+# Large scratch
+*.b64

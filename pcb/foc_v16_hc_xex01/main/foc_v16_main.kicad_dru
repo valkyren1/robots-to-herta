@@ -1,0 +1,5 @@
+(version 1)
+(rule "xtal_osc_out_neck"
+  (condition "A.NetName == 'OSC_OUT'")
+  (constraint track_width (min 0.12mm))
+  (constraint clearance (min 0.15mm)))

@@ -1,0 +1,22 @@
+** Drc report for foc_v13.kicad_pcb **
+** Created on 2026-11-19T19:48:25+0900 **
+
+** Found 4 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(96.5743 mm, 95.8194 mm): Track [+3V3] on F.Cu, length 1.5954 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(97.9000 mm, 109.5500 mm): Track [LO_A] on F.Cu, length 0.0500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(97.7479 mm, 82.6000 mm): Track [PH_C] on F.Cu, length 1.4000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(115.9590 mm, 106.8740 mm): Track [PH_A] on F.Cu, length 1.4004 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

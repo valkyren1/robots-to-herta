@@ -1,0 +1,2336 @@
+{
+ "method": {
+  "primary": "raster min-cut cross-section (0.15 mm grid) over F/In1/In2/B + vias between source and destination pads (+1 mm); 4-connected (conservative) and 8-connected (optimistic) grids; est_A = geometric mean. Widths = total narrowest cross-section per layer [4conn, 8conn] mm.",
+  "current": "IPC-2221 ESTIMATE, dT=20C: external 2oz k=0.048, internal 1oz k=0.024, parallel layers summed; via barrel pi*0.3mm x 25um (~1.2A/via). Estimates only, board not built or measured.",
+  "same_tool": "v13 and v14 numbers both computed today with the same mincut.py and grid (v13 board = blueprint silk-clean v13). v13 VBUS paths start at old J5 (unprotected input); v14 VBUS paths start at the Q7/Q8 drain pads (after reverse-polarity FETs); VIN J5->Q7/Q8 is new in v14."
+ },
+ "boards": {
+  "v13": "/workspace/blueprint_v13/pkg/pcb/foc_v13.kicad_pcb",
+  "v14_premux": "v14 as emailed 2026-11-19 21:02 KST (build/out_v14_premux)",
+  "v14_mux": "out/foc_v14.kicad_pcb (with 74HC4051 + RT2-RT4)"
+ },
+ "paths": {
+  "VIN J5->Q7+Q8 src": {
+   "v14_premux": {
+    "F.Cu": [
+     10.05,
+     10.2
+    ],
+    "F.Cu_at": [
+     0.3,
+     37.0
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 28.7,
+    "est_A_4conn": 28.6,
+    "est_A_8conn": 28.9
+   },
+   "v14_mux": {
+    "F.Cu": [
+     10.05,
+     10.2
+    ],
+    "F.Cu_at": [
+     0.3,
+     37.0
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 28.7,
+    "est_A_4conn": 28.6,
+    "est_A_8conn": 28.9
+   },
+   "v15_48v": {
+    "F.Cu": [
+     10.05,
+     10.2
+    ],
+    "F.Cu_at": [
+     0.3,
+     37.0
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 28.7,
+    "est_A_4conn": 28.6,
+    "est_A_8conn": 28.9
+   }
+  },
+  "VBUS Q7Q8->Q1": {
+   "v13_path": "VBUS J5->Q1",
+   "v13": {
+    "F.Cu": [
+     3.15,
+     6.3
+    ],
+    "F.Cu_at": [
+     10.9,
+     19.2
+    ],
+    "In2.Cu": [
+     5.7,
+     13.05
+    ],
+    "In2.Cu_at": [
+     16.5,
+     15.9
+    ],
+    "B.Cu": [
+     6.45,
+     8.25
+    ],
+    "B.Cu_at": [
+     11.6,
+     15.9
+    ],
+    "vias_in_cut": [
+     2,
+     0
+    ],
+    "est_A": 47.9,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 55.6
+   },
+   "v14_premux": {
+    "F.Cu": [
+     11.85,
+     15.0
+    ],
+    "F.Cu_at": [
+     1.5,
+     28.6
+    ],
+    "vias_in_cut": [
+     7,
+     7
+    ],
+    "est_A": 43.5,
+    "est_A_4conn": 40.6,
+    "est_A_8conn": 46.6
+   },
+   "v14_mux": {
+    "F.Cu": [
+     11.85,
+     15.0
+    ],
+    "F.Cu_at": [
+     1.8,
+     28.6
+    ],
+    "vias_in_cut": [
+     7,
+     7
+    ],
+    "est_A": 43.5,
+    "est_A_4conn": 40.6,
+    "est_A_8conn": 46.6
+   },
+   "v15_48v": {
+    "F.Cu": [
+     11.85,
+     15.0
+    ],
+    "F.Cu_at": [
+     1.8,
+     28.6
+    ],
+    "vias_in_cut": [
+     7,
+     7
+    ],
+    "est_A": 43.5,
+    "est_A_4conn": 40.6,
+    "est_A_8conn": 46.6
+   }
+  },
+  "VBUS Q7Q8->Q3": {
+   "v13_path": "VBUS J5->Q3",
+   "v13": {
+    "In2.Cu": [
+     6.0,
+     9.9
+    ],
+    "In2.Cu_at": [
+     -7.9,
+     -2.3
+    ],
+    "B.Cu": [
+     0.15,
+     0.3
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 8.9,
+    "est_A_4conn": 7.3,
+    "est_A_8conn": 10.8
+   },
+   "v14_premux": {
+    "F.Cu": [
+     4.8,
+     6.6
+    ],
+    "F.Cu_at": [
+     -22.2,
+     7.2
+    ],
+    "B.Cu": [
+     7.8,
+     4.65
+    ],
+    "B.Cu_at": [
+     -22.2,
+     5.7
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 48.9,
+    "est_A_4conn": 40.5,
+    "est_A_8conn": 59.0
+   },
+   "v14_mux": {
+    "F.Cu": [
+     4.05,
+     5.4
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     0.0
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     4.65
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 39.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 56.2
+   },
+   "v15_48v": {
+    "F.Cu": [
+     4.05,
+     5.4
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     0.0
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     4.65
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 39.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 56.2
+   }
+  },
+  "VBUS Q7Q8->Q5": {
+   "v13_path": "VBUS J5->Q5",
+   "v13": {
+    "In2.Cu": [
+     9.0,
+     12.6
+    ],
+    "In2.Cu_at": [
+     5.8,
+     4.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 9.0,
+    "est_A_4conn": 8.0,
+    "est_A_8conn": 10.2
+   },
+   "v14_premux": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   },
+   "v14_mux": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   },
+   "v15_48v": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   }
+  },
+  "GND J6->RS1": {
+   "v13_path": "GND J6->RS1",
+   "v13": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v14_premux": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v14_mux": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v15_48v": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v15b_48v": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   }
+  },
+  "GND J6->RS2": {
+   "v13_path": "GND J6->RS2",
+   "v13": {
+    "F.Cu": [
+     2.4,
+     3.3
+    ],
+    "F.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "B.Cu": [
+     2.4,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "vias_in_cut": [
+     5,
+     5
+    ],
+    "est_A": 28.9,
+    "est_A_4conn": 26.2,
+    "est_A_8conn": 31.9
+   },
+   "v14_premux": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     19.8
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v14_mux": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     19.8
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v15_48v": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     19.8
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     19.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     19.8
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   }
+  },
+  "GND J6->Q6": {
+   "v13_path": "GND J6->Q6",
+   "v13": {
+    "In1.Cu": [
+     9.3,
+     11.7
+    ],
+    "In1.Cu_at": [
+     -9.5,
+     -20.0
+    ],
+    "vias_in_cut": [
+     0,
+     4
+    ],
+    "est_A": 10.9,
+    "est_A_4conn": 8.2,
+    "est_A_8conn": 14.5
+   },
+   "v14_premux": {
+    "F.Cu": [
+     3.75,
+     0.45
+    ],
+    "F.Cu_at": [
+     -7.4,
+     -22.2
+    ],
+    "B.Cu": [
+     3.75,
+     5.55
+    ],
+    "B.Cu_at": [
+     -7.4,
+     -22.2
+    ],
+    "vias_in_cut": [
+     3,
+     17
+    ],
+    "est_A": 36.4,
+    "est_A_4conn": 31.6,
+    "est_A_8conn": 42.0
+   },
+   "v14_mux": {
+    "F.Cu": [
+     0.0,
+     5.55
+    ],
+    "In1.Cu": [
+     6.45,
+     0.0
+    ],
+    "In1.Cu_at": [
+     -6.7,
+     -23.2
+    ],
+    "B.Cu": [
+     5.25,
+     5.55
+    ],
+    "B.Cu_at": [
+     -2.3,
+     8.2
+    ],
+    "vias_in_cut": [
+     0,
+     2
+    ],
+    "est_A": 30.9,
+    "est_A_4conn": 24.1,
+    "est_A_8conn": 39.6
+   },
+   "v15_48v": {
+    "F.Cu": [
+     0.0,
+     5.55
+    ],
+    "In1.Cu": [
+     6.45,
+     0.0
+    ],
+    "In1.Cu_at": [
+     -6.7,
+     -23.2
+    ],
+    "B.Cu": [
+     5.25,
+     5.55
+    ],
+    "B.Cu_at": [
+     -2.3,
+     8.2
+    ],
+    "vias_in_cut": [
+     0,
+     2
+    ],
+    "est_A": 30.9,
+    "est_A_4conn": 24.1,
+    "est_A_8conn": 39.6
+   },
+   "v15b_48v": {
+    "In1.Cu": [
+     4.05,
+     6.75
+    ],
+    "In1.Cu_at": [
+     6.0,
+     18.7
+    ],
+    "In2.Cu": [
+     0.3,
+     0.3
+    ],
+    "In2.Cu_at": [
+     0.5,
+     5.7
+    ],
+    "B.Cu": [
+     4.05,
+     6.0
+    ],
+    "B.Cu_at": [
+     -8.9,
+     5.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.1,
+    "est_A_4conn": 19.9,
+    "est_A_8conn": 26.8
+   }
+  },
+  "SH_A RS1->Q2": {
+   "v13_path": "SH_A RS1->Q2",
+   "v13": {
+    "F.Cu": [
+     2.25,
+     3.3
+    ],
+    "F.Cu_at": [
+     19.9,
+     1.5
+    ],
+    "B.Cu": [
+     2.7,
+     4.05
+    ],
+    "B.Cu_at": [
+     19.8,
+     1.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 20.7,
+    "est_A_8conn": 27.5
+   },
+   "v14_premux": {
+    "F.Cu": [
+     2.25,
+     3.3
+    ],
+    "F.Cu_at": [
+     19.9,
+     1.5
+    ],
+    "B.Cu": [
+     2.7,
+     4.05
+    ],
+    "B.Cu_at": [
+     19.8,
+     1.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 20.7,
+    "est_A_8conn": 27.5
+   },
+   "v14_mux": {
+    "F.Cu": [
+     2.25,
+     3.3
+    ],
+    "F.Cu_at": [
+     19.9,
+     1.5
+    ],
+    "B.Cu": [
+     2.7,
+     4.05
+    ],
+    "B.Cu_at": [
+     19.8,
+     1.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 20.7,
+    "est_A_8conn": 27.5
+   },
+   "v15_48v": {
+    "F.Cu": [
+     2.25,
+     3.3
+    ],
+    "F.Cu_at": [
+     19.9,
+     1.5
+    ],
+    "B.Cu": [
+     2.7,
+     4.05
+    ],
+    "B.Cu_at": [
+     19.8,
+     1.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 20.7,
+    "est_A_8conn": 27.5
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     2.25,
+     3.3
+    ],
+    "F.Cu_at": [
+     19.9,
+     1.5
+    ],
+    "B.Cu": [
+     2.7,
+     4.05
+    ],
+    "B.Cu_at": [
+     19.8,
+     1.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 20.7,
+    "est_A_8conn": 27.5
+   }
+  },
+  "SH_B RS2->Q4": {
+   "v13_path": "SH_B RS2->Q4",
+   "v13": {
+    "F.Cu": [
+     4.65,
+     7.35
+    ],
+    "F.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "B.Cu": [
+     4.65,
+     7.35
+    ],
+    "B.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 38.6,
+    "est_A_4conn": 32.7,
+    "est_A_8conn": 45.5
+   },
+   "v14_premux": {
+    "F.Cu": [
+     4.65,
+     7.35
+    ],
+    "F.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "B.Cu": [
+     4.65,
+     7.35
+    ],
+    "B.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 38.6,
+    "est_A_4conn": 32.7,
+    "est_A_8conn": 45.5
+   },
+   "v14_mux": {
+    "F.Cu": [
+     4.65,
+     7.35
+    ],
+    "F.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "B.Cu": [
+     4.65,
+     7.35
+    ],
+    "B.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 38.6,
+    "est_A_4conn": 32.7,
+    "est_A_8conn": 45.5
+   },
+   "v15_48v": {
+    "F.Cu": [
+     4.65,
+     7.35
+    ],
+    "F.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "B.Cu": [
+     4.65,
+     7.35
+    ],
+    "B.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 38.6,
+    "est_A_4conn": 32.7,
+    "est_A_8conn": 45.5
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     4.65,
+     7.35
+    ],
+    "F.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "B.Cu": [
+     4.65,
+     7.35
+    ],
+    "B.Cu_at": [
+     -13.1,
+     19.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 38.6,
+    "est_A_4conn": 32.7,
+    "est_A_8conn": 45.5
+   }
+  },
+  "PH_A J7->Q1": {
+   "v13_path": "PH_A J7->Q1",
+   "v13": {
+    "F.Cu": [
+     6.15,
+     8.4
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "B.Cu": [
+     6.15,
+     8.4
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 45.5,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 50.2
+   },
+   "v14_premux": {
+    "F.Cu": [
+     6.15,
+     8.4
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "B.Cu": [
+     6.15,
+     8.4
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 45.5,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 50.2
+   },
+   "v14_mux": {
+    "F.Cu": [
+     6.15,
+     8.4
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "B.Cu": [
+     6.15,
+     8.4
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 45.5,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 50.2
+   },
+   "v15_48v": {
+    "F.Cu": [
+     6.15,
+     8.4
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "B.Cu": [
+     6.15,
+     8.4
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 45.5,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 50.2
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     6.15,
+     8.4
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "B.Cu": [
+     6.15,
+     8.4
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.3
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 45.5,
+    "est_A_4conn": 41.2,
+    "est_A_8conn": 50.2
+   }
+  },
+  "PH_A J7->Q2": {
+   "v13_path": "PH_A J7->Q2",
+   "v13": {
+    "F.Cu": [
+     6.6,
+     9.3
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "B.Cu": [
+     6.6,
+     9.3
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 43.3,
+    "est_A_8conn": 54.0
+   },
+   "v14_premux": {
+    "F.Cu": [
+     6.6,
+     9.3
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "B.Cu": [
+     6.6,
+     9.3
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 43.3,
+    "est_A_8conn": 54.0
+   },
+   "v14_mux": {
+    "F.Cu": [
+     6.6,
+     9.3
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "B.Cu": [
+     6.6,
+     9.3
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 43.3,
+    "est_A_8conn": 54.0
+   },
+   "v15_48v": {
+    "F.Cu": [
+     6.6,
+     9.3
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "B.Cu": [
+     6.6,
+     9.3
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 43.3,
+    "est_A_8conn": 54.0
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     6.6,
+     9.3
+    ],
+    "F.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "B.Cu": [
+     6.6,
+     9.3
+    ],
+    "B.Cu_at": [
+     20.4,
+     10.2
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 43.3,
+    "est_A_8conn": 54.0
+   }
+  },
+  "PH_B J8->Q3": {
+   "v13_path": "PH_B J8->Q3",
+   "v13": {
+    "F.Cu": [
+     6.15,
+     8.55
+    ],
+    "F.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "B.Cu": [
+     6.15,
+     8.55
+    ],
+    "B.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 45.1,
+    "est_A_4conn": 40.0,
+    "est_A_8conn": 50.8
+   },
+   "v14_premux": {
+    "F.Cu": [
+     6.15,
+     8.55
+    ],
+    "F.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "B.Cu": [
+     6.15,
+     8.55
+    ],
+    "B.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 45.1,
+    "est_A_4conn": 40.0,
+    "est_A_8conn": 50.8
+   },
+   "v14_mux": {
+    "F.Cu": [
+     6.15,
+     8.55
+    ],
+    "F.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "B.Cu": [
+     6.15,
+     8.55
+    ],
+    "B.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 45.1,
+    "est_A_4conn": 40.0,
+    "est_A_8conn": 50.8
+   },
+   "v15_48v": {
+    "F.Cu": [
+     6.15,
+     8.55
+    ],
+    "F.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "B.Cu": [
+     6.15,
+     8.55
+    ],
+    "B.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 45.1,
+    "est_A_4conn": 40.0,
+    "est_A_8conn": 50.8
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     6.15,
+     8.55
+    ],
+    "F.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "B.Cu": [
+     6.15,
+     8.55
+    ],
+    "B.Cu_at": [
+     -18.6,
+     12.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 45.1,
+    "est_A_4conn": 40.0,
+    "est_A_8conn": 50.8
+   }
+  },
+  "PH_B J8->Q4": {
+   "v13_path": "PH_B J8->Q4",
+   "v13": {
+    "F.Cu": [
+     7.2,
+     8.85
+    ],
+    "F.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "B.Cu": [
+     7.2,
+     8.85
+    ],
+    "B.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 44.9,
+    "est_A_8conn": 52.1
+   },
+   "v14_premux": {
+    "F.Cu": [
+     7.2,
+     8.85
+    ],
+    "F.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "B.Cu": [
+     7.2,
+     8.85
+    ],
+    "B.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 44.9,
+    "est_A_8conn": 52.1
+   },
+   "v14_mux": {
+    "F.Cu": [
+     7.2,
+     8.85
+    ],
+    "F.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "B.Cu": [
+     7.2,
+     8.85
+    ],
+    "B.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 44.9,
+    "est_A_8conn": 52.1
+   },
+   "v15_48v": {
+    "F.Cu": [
+     7.2,
+     8.85
+    ],
+    "F.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "B.Cu": [
+     7.2,
+     8.85
+    ],
+    "B.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 44.9,
+    "est_A_8conn": 52.1
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     7.2,
+     8.85
+    ],
+    "F.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "B.Cu": [
+     7.2,
+     8.85
+    ],
+    "B.Cu_at": [
+     -19.7,
+     12.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.4,
+    "est_A_4conn": 44.9,
+    "est_A_8conn": 52.1
+   }
+  },
+  "PH_C J9->Q5": {
+   "v13_path": "PH_C J9->Q5",
+   "v13": {
+    "F.Cu": [
+     6.9,
+     7.2
+    ],
+    "F.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "B.Cu": [
+     6.9,
+     7.2
+    ],
+    "B.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 44.2,
+    "est_A_4conn": 43.5,
+    "est_A_8conn": 44.9
+   },
+   "v14_premux": {
+    "F.Cu": [
+     6.9,
+     7.2
+    ],
+    "F.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "B.Cu": [
+     6.9,
+     7.2
+    ],
+    "B.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 44.2,
+    "est_A_4conn": 43.5,
+    "est_A_8conn": 44.9
+   },
+   "v14_mux": {
+    "F.Cu": [
+     6.9,
+     7.2
+    ],
+    "F.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "B.Cu": [
+     6.9,
+     7.2
+    ],
+    "B.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 44.2,
+    "est_A_4conn": 43.5,
+    "est_A_8conn": 44.9
+   },
+   "v15_48v": {
+    "F.Cu": [
+     6.9,
+     7.2
+    ],
+    "F.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "B.Cu": [
+     6.9,
+     7.2
+    ],
+    "B.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 44.2,
+    "est_A_4conn": 43.5,
+    "est_A_8conn": 44.9
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     6.9,
+     7.2
+    ],
+    "F.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "B.Cu": [
+     6.9,
+     7.2
+    ],
+    "B.Cu_at": [
+     -1.4,
+     -23.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 44.2,
+    "est_A_4conn": 43.5,
+    "est_A_8conn": 44.9
+   }
+  },
+  "PH_C J9->Q6": {
+   "v13_path": "PH_C J9->Q6",
+   "v13": {
+    "F.Cu": [
+     7.95,
+     8.25
+    ],
+    "F.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "B.Cu": [
+     7.95,
+     8.25
+    ],
+    "B.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.8,
+    "est_A_4conn": 48.2,
+    "est_A_8conn": 49.5
+   },
+   "v14_premux": {
+    "F.Cu": [
+     7.95,
+     8.25
+    ],
+    "F.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "B.Cu": [
+     7.95,
+     8.25
+    ],
+    "B.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.8,
+    "est_A_4conn": 48.2,
+    "est_A_8conn": 49.5
+   },
+   "v14_mux": {
+    "F.Cu": [
+     7.95,
+     8.25
+    ],
+    "F.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "B.Cu": [
+     7.95,
+     8.25
+    ],
+    "B.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.8,
+    "est_A_4conn": 48.2,
+    "est_A_8conn": 49.5
+   },
+   "v15_48v": {
+    "F.Cu": [
+     7.95,
+     8.25
+    ],
+    "F.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "B.Cu": [
+     7.95,
+     8.25
+    ],
+    "B.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.8,
+    "est_A_4conn": 48.2,
+    "est_A_8conn": 49.5
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     7.95,
+     8.25
+    ],
+    "F.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "B.Cu": [
+     7.95,
+     8.25
+    ],
+    "B.Cu_at": [
+     -1.3,
+     -23.4
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 48.8,
+    "est_A_4conn": 48.2,
+    "est_A_8conn": 49.5
+   }
+  },
+  "VBUS bar A->C (Q1->Q5)": {
+   "v13_path": "VBUS bar A->C (Q1->Q5)",
+   "v13": {
+    "In2.Cu": [
+     9.0,
+     12.6
+    ],
+    "In2.Cu_at": [
+     5.8,
+     4.3
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 9.0,
+    "est_A_4conn": 8.0,
+    "est_A_8conn": 10.2
+   },
+   "v14_premux": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   },
+   "v14_mux": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   },
+   "v15_48v": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     5.7,
+     5.85
+    ],
+    "F.Cu_at": [
+     4.8,
+     -22.9
+    ],
+    "B.Cu": [
+     8.1,
+     9.0
+    ],
+    "B.Cu_at": [
+     5.9,
+     -22.4
+    ],
+    "vias_in_cut": [
+     1,
+     1
+    ],
+    "est_A": 45.7,
+    "est_A_4conn": 44.6,
+    "est_A_8conn": 46.9
+   }
+  },
+  "VBUS bar A->B (Q1->Q3)": {
+   "v13_path": "VBUS bar A->B (Q1->Q3)",
+   "v13": {
+    "In2.Cu": [
+     6.0,
+     9.9
+    ],
+    "In2.Cu_at": [
+     -7.9,
+     -2.3
+    ],
+    "B.Cu": [
+     0.15,
+     0.3
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 8.9,
+    "est_A_4conn": 7.3,
+    "est_A_8conn": 10.8
+   },
+   "v14_premux": {
+    "F.Cu": [
+     4.8,
+     6.6
+    ],
+    "F.Cu_at": [
+     -22.2,
+     7.2
+    ],
+    "B.Cu": [
+     7.8,
+     4.65
+    ],
+    "B.Cu_at": [
+     -22.2,
+     5.7
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 48.9,
+    "est_A_4conn": 40.5,
+    "est_A_8conn": 59.0
+   },
+   "v14_mux": {
+    "F.Cu": [
+     4.05,
+     5.4
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     0.0
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     4.65
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 39.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 56.2
+   },
+   "v15_48v": {
+    "F.Cu": [
+     4.05,
+     5.4
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     0.0
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     4.65
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 39.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 56.2
+   },
+   "v15b_48v": {
+    "F.Cu": [
+     4.05,
+     5.4
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     0.0
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     4.65
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     18
+    ],
+    "est_A": 39.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 56.2
+   }
+  },
+  "GND RS1->Q6": {
+   "v13_path": "GND RS1->Q6",
+   "v13": {
+    "In1.Cu": [
+     9.3,
+     0.0
+    ],
+    "In1.Cu_at": [
+     -9.5,
+     -20.0
+    ],
+    "vias_in_cut": [
+     0,
+     15
+    ],
+    "est_A": 12.1,
+    "est_A_4conn": 8.2,
+    "est_A_8conn": 18.0
+   },
+   "v14_premux": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v14_mux": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v15_48v": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   },
+   "v15b_48v": {
+    "vias_in_cut": [
+     15,
+     15
+    ],
+    "est_A": 18.0,
+    "est_A_4conn": 18.0,
+    "est_A_8conn": 18.0
+   }
+  },
+  "GND RS2->Q6": {
+   "v13_path": "GND RS2->Q6",
+   "v13": {
+    "vias_in_cut": [
+     13,
+     13
+    ],
+    "est_A": 15.6,
+    "est_A_4conn": 15.6,
+    "est_A_8conn": 15.6
+   },
+   "v14_premux": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     18.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     18.4
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v14_mux": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     18.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     18.4
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v15_48v": {
+    "F.Cu": [
+     2.4,
+     0.0
+    ],
+    "F.Cu_at": [
+     -6.7,
+     18.8
+    ],
+    "B.Cu": [
+     2.55,
+     3.45
+    ],
+    "B.Cu_at": [
+     -6.8,
+     18.4
+    ],
+    "vias_in_cut": [
+     5,
+     13
+    ],
+    "est_A": 27.7,
+    "est_A_4conn": 26.7,
+    "est_A_8conn": 28.8
+   },
+   "v15b_48v": {
+    "In1.Cu": [
+     4.05,
+     0.0
+    ],
+    "In1.Cu_at": [
+     6.0,
+     18.7
+    ],
+    "In2.Cu": [
+     0.3,
+     0.0
+    ],
+    "In2.Cu_at": [
+     0.5,
+     5.7
+    ],
+    "B.Cu": [
+     4.05,
+     3.45
+    ],
+    "B.Cu_at": [
+     -8.9,
+     5.5
+    ],
+    "vias_in_cut": [
+     0,
+     13
+    ],
+    "est_A": 23.9,
+    "est_A_4conn": 19.9,
+    "est_A_8conn": 28.8
+   }
+  },
+  "VBUS J5->Q1": {
+   "v15b_48v": {
+    "F.Cu": [
+     2.4,
+     7.95
+    ],
+    "F.Cu_at": [
+     3.2,
+     28.1
+    ],
+    "In2.Cu": [
+     19.8,
+     11.4
+    ],
+    "In2.Cu_at": [
+     -6.6,
+     8.3
+    ],
+    "B.Cu": [
+     0.15,
+     0.0
+    ],
+    "B.Cu_at": [
+     -7.4,
+     -2.9
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 30.0,
+    "est_A_4conn": 26.8,
+    "est_A_8conn": 33.6
+   }
+  },
+  "VBUS J5->Q3": {
+   "v15b_48v": {
+    "F.Cu": [
+     4.05,
+     7.95
+    ],
+    "F.Cu_at": [
+     -19.2,
+     22.8
+    ],
+    "In2.Cu": [
+     15.75,
+     11.4
+    ],
+    "In2.Cu_at": [
+     -17.3,
+     1.3
+    ],
+    "B.Cu": [
+     0.15,
+     0.0
+    ],
+    "B.Cu_at": [
+     6.0,
+     -6.9
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 30.7,
+    "est_A_4conn": 28.1,
+    "est_A_8conn": 33.6
+   }
+  },
+  "VBUS J5->Q5": {
+   "v15b_48v": {
+    "F.Cu": [
+     2.4,
+     7.95
+    ],
+    "F.Cu_at": [
+     3.2,
+     28.1
+    ],
+    "In2.Cu": [
+     19.8,
+     11.4
+    ],
+    "In2.Cu_at": [
+     -6.6,
+     8.3
+    ],
+    "B.Cu": [
+     0.15,
+     0.0
+    ],
+    "B.Cu_at": [
+     -7.4,
+     -2.9
+    ],
+    "vias_in_cut": [
+     1,
+     0
+    ],
+    "est_A": 30.0,
+    "est_A_4conn": 26.8,
+    "est_A_8conn": 33.6
+   }
+  },
+  "BRK_SW Q9->J11": {
+   "v15b_48v": {
+    "F.Cu": [
+     5.25,
+     5.55
+    ],
+    "F.Cu_at": [
+     8.3,
+     36.2
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 18.2,
+    "est_A_4conn": 17.8,
+    "est_A_8conn": 18.6
+   }
+  },
+  "GND J6->Q9 src": {
+   "v15b_48v": {
+    "B.Cu": [
+     1.8,
+     2.55
+    ],
+    "B.Cu_at": [
+     4.2,
+     29.0
+    ],
+    "vias_in_cut": [
+     5,
+     5
+    ],
+    "est_A": 15.4,
+    "est_A_4conn": 14.2,
+    "est_A_8conn": 16.6
+   }
+  },
+  "VBUS J5->J10": {
+   "v15b_48v": {
+    "F.Cu": [
+     8.1,
+     9.75
+    ],
+    "F.Cu_at": [
+     0.3,
+     38.6
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 26.1,
+    "est_A_4conn": 24.4,
+    "est_A_8conn": 28.0
+   }
+  },
+  "VBUS J10->D4": {
+   "v15b_48v": {
+    "F.Cu": [
+     4.65,
+     5.85
+    ],
+    "F.Cu_at": [
+     10.0,
+     28.5
+    ],
+    "vias_in_cut": [
+     0,
+     0
+    ],
+    "est_A": 17.7,
+    "est_A_4conn": 16.3,
+    "est_A_8conn": 19.3
+   }
+  }
+ },
+ "mux_note": "v14_mux: F VBUS ring cut by mux GND island (upper-left), In1 GND slit by new signal tracks. Weakest path unchanged (GND J6->RS1 18.0A, RS1 via-limited). VBUS->Q3 48.9->39.7A, GND J6->Q6 36.4->30.9A (estimates).",
+ "v15_note": "v15_48v: only D1 part number changed (same D_SMB footprint); copper identical to v14_mux. mincut rerun 2026-11-25 with same mincut.py, 0.15mm grid.",
+ "v15b_note": "v15b_48v (2026-11-25): U7/Q7/Q8 removed; VBUS paths now start at J5 (battery pad). v15 end-to-end battery->Q path = min(VIN J5->Q7+Q8 28.7A, VBUS Q7Q8->Qx). New brake paths BRK_SW/GND Q9/VBUS J10. Same mincut.py, 0.15mm grid. Estimates only (IPC-2221 dT20)."
+}

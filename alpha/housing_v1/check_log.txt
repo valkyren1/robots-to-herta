@@ -1,0 +1,33 @@
+/workspace/cadenv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+planet phase 0.0 min overlap slab vol 0.0
+sun rot (15.0, 0.0)
+ring-planet free play (planet spin, deg) 0.7 -> arc at pitch mm 0.257
+rotor <-> lower can (min dist)                1.0
+rotor <-> partition                           4.5
+coupling <-> partition                        1.5
+sun <-> partition (labyrinth)                 0.29
+stator <-> lower can (axial, w/o end turns)   4.5
+mount_v7 <-> lower can (contact expected 0)   0.1
+mount_v7 ∩ lower can vol                      0.0
+magnet holder <-> lower can                   6.94
+carrier placeholder <-> upper can             4.031
+carrier placeholder <-> partition             0.3
+carrier placeholder <-> sun                   1.077
+carrier <-> clamp ring                        2.6
+planets <-> partition                         3.4
+planets <-> carrier plates (axial)            0.5
+planets ∩ ring vol (meshed, phase-opt)        0.0
+PCB env <-> lower can                         12.9
+PCB env <-> board cover                       1.0
+PCB env <-> magnet holder                     2.593
+standoffs <-> lower can (holes)               0.575
+upper ∩ lower vol                             0.0
+partition ∩ lower vol                         0.0
+partition ∩ upper vol                         0.0
+mass lower [87.6, 87.6, 0.4]
+mass upper (gear chamber, 100%) [97.7, 97.7, 1.0]
+mass partition (100%) [29.1, 29.1, 1.0]
+mass clamp ring [6.7, 6.7, 1.0]
+mass board cover [28.5, 28.5, 0.25]
+done
