@@ -1,7 +1,0 @@
-Designator,Value,Footprint,LCSC Part #,Qty,Note
-Q9,JMSL1006AG-13,Package_TO_SOT_SMD:TDSON-8-1,C2890417,1,brake chopper low-side FET 100V (DNP)
-D4,SS310,Diode_SMD:D_SMA,C15874,1,brake resistor freewheel Schottky 100V 3A (DNP)
-U9,UCC27517DBVR,Package_TO_SOT_SMD:SOT-23-5,C99395,1,"brake gate driver, 12V supply, 3.3V-logic input (DNP)"
-R23,10R,Resistor_SMD:R_0603_1608Metric,C22859,1,brake gate resistor (DNP)
-"R24,R25",10k,Resistor_SMD:R_0603_1608Metric,C25804,2,"R24 gate pulldown, R25 BRK_IN pulldown (DNP)"
-C25,1uF 50V,Capacitor_SMD:C_0603_1608Metric,C90540,1,U9 VDD decoupling (DNP)

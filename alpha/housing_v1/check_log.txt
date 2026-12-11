@@ -1,4 +1,4 @@
-/workspace/cadenv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+<python-env>/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
   warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
 planet phase 0.0 min overlap slab vol 0.0
 sun rot (15.0, 0.0)

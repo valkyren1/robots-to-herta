@@ -2,7 +2,7 @@
 
 Frame: Z-up, Z = motor axis. Z values == Y values of actuator8110_v7_assembly.step
 (v7 parts are rotated +90deg about X on import). Stator wire kidney slot is at +X.
-Run:  /workspace/cadenv/bin/python housing_v1.py   (from this folder)
+Run:  python housing_v1.py (with CadQuery installed)   (from this folder)
 Parts exported (print orientation = as modelled unless noted):
   housing_lower_v1   : floor + motor-chamber can + joint/bracket flange  (print floor-down)
   housing_upper_v1   : 96T ring gear + 61812 seat                         (print flange-down)
