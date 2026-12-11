@@ -1,15 +1,28 @@
 # robots-to-herta
 
-<!-- The author writes the prose. Headings and a verified facts sheet only. -->
-
 ## Overview
 
-## 8110 actuator
-### Actuator v7
-### Housing v1
+This is a custom-designed robot actuator and FOC driver board.
 
-## FOC driver PCB
-### v16 (main + MT6701 encoder)
+I designed them myself because off-the-shelf actuators and drivers are too expensive to afford as a high school student.
+
+## How I used Grok / AI bots
+
+I specified the stator dimensions, gear reduction ratio, board requirements, and mechanical dimensions myself, and split Grok Bot into separate roles (CAD, programming, PCB, etc.) to assist with the design. During PCB auto-routing, I mainly fixed spots where it got stuck or routed things wrong and fed those corrections back. As those fixes accumulated in the bot's memory and context, it became much faster to iterate on new board revisions. It was also especially useful for sourcing and selecting components.
+
+## Current status & next steps
+
+The project is still in the design phase. The mechanical parts have arrived, and I am currently saving up for PCB fabrication, so I have not done electrical or drive testing (such as voltage, current, or KV measurements) yet. While saving up, I am studying local LLMs on a Jetson Xavier NX to prepare the onboard AI I plan to mount on the robot later.
+
+## 8110 actuator
+
+![8110 actuator half-section](media/alpha_actuator_halfsection_v2.png)
+
+![Housing v1 cutaway](media/alpha_housing_v1_cutaway.png)
+
+## FOC driver PCB (v16)
+
+![FOC v16 mainboard 3D render](media/foc_v16_main_3d_iso.png)
 
 ## Key numbers (facts sheet)
 상태 표기: 확정 / 실측 / 목표 / 계산값 / 추정 / 미측정.
@@ -39,14 +52,16 @@
 | 대전류 경로 | 최약 VBUS 55.9 A | 추정 (mincut, IPC-2221) | pcb/foc_v16/NOTES.md |
 | 비용 (세트 = 메인 1 + 엔코더 1 + 케이블) | 부품 메인 $25.38 + 엔코더 $4.26; 5세트 약 $81.5, 10세트 약 $61.7 | 추정 (2026-11-26) | pcb/foc_v16/NOTES.md |
 
-## How I used Grok / AI bots
-
-## Roadmap
-
 ## Repository layout
+
+- `alpha/actuator_8110_v7/` — 8110 actuator CAD (v7)
+- `alpha/housing_v1/` — housing CAD (v1)
+- `alpha/docs/` — confirmed specs and checklist
+- `pcb/foc_v16/main/` — FOC v16 4-layer mainboard (KiCad, gerbers, BOM/CPL, STEP, schematic PDF, DRC)
+- `pcb/foc_v16/enc/` — Ø30 MT6701 + RS-422 encoder board
+- `pcb/foc_v16/NOTES.md` — board notes and firmware cautions
+- `media/` — renders and cutaway views
 
 ## License
 - Hardware (CAD, KiCad, gerbers, drawings): CERN-OHL-P v2 — see `LICENSE-HARDWARE`
 - Code (Python scripts): MIT — see `LICENSE-CODE`
-
-## Credits / references
