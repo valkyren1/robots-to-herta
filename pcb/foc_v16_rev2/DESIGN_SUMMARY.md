@@ -2,6 +2,8 @@
 
 This is a summary of the control board that drives the ALPHA 8110 motor. The baseline is v16 rev2 as revised on 2026-12-13, and the 2026-12-30 package is the same board. **It is still in the design stage, so there is no record of electrical testing.**
 
+**Correction:** the rev2 PH_A figures in this summary (46.4 A) used an all-layer current-injection assumption. Because the rev2 J5–J11 pads are F.Cu-only SMD, a recalculation with current injected only on F.Cu gives PH_A about 18.2 A. That bottleneck is fixed in rev2b; see `pcb/foc_v16_rev2b/NOTES.md`. rev2 is kept as history.
+
 - **confirmed**: content confirmed from design files or records. This does not mean physical performance has been verified.
 - **calculated**: estimates from existing documents, or values calculated this time from recorded values.
 - **uncertain**: material is missing or conflicting, or the item must be measured.

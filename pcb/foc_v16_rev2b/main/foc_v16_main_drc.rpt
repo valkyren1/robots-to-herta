@@ -1,0 +1,38 @@
+** Drc report for foc_v16_main.kicad_pcb **
+** Created on 2027-01-01T23:10:51+0900 **
+
+** Found 7 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(186.5400 mm, 107.3500 mm): Footprint C44
+    @(176.0700 mm, 107.3500 mm): Footprint C43
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(165.6000 mm, 107.3500 mm): Footprint C42
+    @(155.1300 mm, 107.3500 mm): Footprint C41
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(165.6000 mm, 107.3500 mm): Footprint C42
+    @(176.0700 mm, 107.3500 mm): Footprint C43
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(155.1300 mm, 107.3500 mm): Footprint C41
+    @(144.6600 mm, 107.3500 mm): Footprint C40
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(123.7200 mm, 107.3500 mm): Footprint C46
+    @(134.1900 mm, 107.3500 mm): Footprint C47
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(123.7200 mm, 107.3500 mm): Footprint C46
+    @(113.2500 mm, 107.3500 mm): Footprint C45
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(134.1900 mm, 107.3500 mm): Footprint C47
+    @(144.6600 mm, 107.3500 mm): Footprint C40
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

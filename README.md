@@ -28,6 +28,8 @@ The project is still in the design phase. The mechanical parts have arrived, and
 
 ![FOC v16 rev2 mainboard 3D render](pcb/foc_v16_rev2/main/foc_v16_main_3d_iso.png)
 
+![FOC v16 rev2b mainboard 3D render](pcb/foc_v16_rev2b/main/foc_v16_main_3d_iso.png)
+
 ## Key numbers (facts sheet)
 Status labels: confirmed / measured / target / calculated / estimated / not measured.
 
@@ -65,8 +67,26 @@ All values below are design data, calculations, or CAD checks; the FOC v16 rev2 
 | Main board changes | Added M3 mounting hole H5 at (95.5, 5.0) mm; J5–J11 changed to F.Cu-only SMD wire pads; GND moved to (85.5, 65.5) mm | Design | pcb/foc_v16_rev2/NOTES.md |
 | Encoder board changes | J1 rotated from 180° to 0°, at (0, +10.2) mm; radial clearance to magnet holder 1.55 mm | Design | pcb/foc_v16_rev2/NOTES.md |
 | DRC (kicad-cli) | Main: 7 courtyard overlaps between adjacent capacitors C40–C47 (accepted exception), 0 unconnected; encoder: 0 violations, 0 unconnected | Design check | pcb/foc_v16_rev2/main/foc_v16_main_drc.rpt, pcb/foc_v16_rev2/enc/foc_v16_enc_drc.rpt |
-| Lowest current-capacity path | PH_A 46.4 A (target ≥45 A); VBUS 57.0 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2/NOTES.md |
+| Lowest current-capacity path | PH_A 46.4 A (target ≥45 A); VBUS 57.0 A. **Superseded:** this PH_A figure used an all-layer injection assumption. F.Cu-only recalculation is about 18.2 A; fixed in rev2b | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2/NOTES.md, pcb/foc_v16_rev2b/NOTES.md |
 | Design conditions | 48 V supply; original design current 40 A RMS continuous | Design condition / not measured | pcb/foc_v16_rev2/NOTES.md, pcb/foc_v16/NOTES.md |
+
+### FOC v16 rev2b
+
+Re-running mincut with current injected only on F.Cu (rev2 J5–J11 pads are F.Cu-only SMD) showed that rev2 PH_A (J7→Q1/Q2) is about 18.2 A, not 46.4 A. The bottleneck is the 11 vias at the J7 pad. rev2b reroutes HIN_B/LIN_B/NTC_B on In1 and +12V on In2 to the right of J7 and raises the via count from 11 to 40 (0.6/0.3 mm, tented both sides). All current values below are IPC-2221 estimates and not measured. rev2 is kept as history.
+
+| Item | Value | Status | Source |
+|---|---|---|---|
+| PH_A J7→Q1/Q2 | 53.0 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| VBUS | 57.0 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| GND J6→Q6 | 59.5 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| GND→RS1/RS2 | 88.2 / 87.2 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| SH_A/B | 126 / 120 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| PH_B | 95.2 / 96.8 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| PH_C | 95.1 / 96.8 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| Brake (DNP) | 39.2 / 39.6 A | Estimated (mincut, IPC-2221) / not measured | pcb/foc_v16_rev2b/NOTES.md |
+| DRC | Only the 7 accepted C40–C47 courtyard overlaps; 0 unconnected | Design check | pcb/foc_v16_rev2b/main/foc_v16_main_drc.rpt |
+| Placement, H1–H5, B.Mask thermal windows | Unchanged from rev2 | Design | pcb/foc_v16_rev2b/NOTES.md |
+| Stackup | 2 oz (0.07 mm); 2 oz must still be selected manually when ordering | Design | pcb/foc_v16_rev2b/NOTES.md |
 
 ### Housing v3 bare — raised planets
 
@@ -94,6 +114,8 @@ All values below are design data, calculations, or CAD checks; the FOC v16 rev2 
 - `pcb/foc_v16_rev2/NOTES.md` — rev2 design changes and firmware cautions
 - `pcb/foc_v16_rev2/v16_rev2_parts_list.md` — consolidated rev2 parts list, including DNP and external components
 - `pcb/foc_v16_rev2/DESIGN_SUMMARY.md` — FOC v16 rev2 design and predicted performance
+- `pcb/foc_v16_rev2b/` — FOC v16 rev2b mainboard (PH_A via reinforcement) and the same encoder board as rev2
+- `pcb/foc_v16_rev2b/NOTES.md` — rev2b PH_A current correction, 2 oz stackup, and mincut estimates
 - `media/` — renders and cutaway views
 
 ## License
