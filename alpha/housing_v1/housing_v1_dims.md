@@ -1,35 +1,35 @@
-# 8110 하우징 v1 Fusion 치수표 (2026-10-14)
+# 8110 housing v1 Fusion dimension table (2026-10-14)
 
-SSOT: `8110_checklist.md` (v7). 이 파일은 Fusion 시작용 요약이다. 캘리퍼로 안 잰 값은 플레이스홀더로 두고, 확정 숫자만 박아도 된다.
+SSOT: `8110_checklist.md` (v7). This file is a summary for starting in Fusion. Values not measured with calipers stay as placeholders; only confirmed numbers need to be entered.
 
-## 지금 바로 CAD 해도 되는 것 (확정)
-- 재료: PA6-CF 두 통 (아래 통 + 위 통)
-- 아래 통: 마운트에 고정, 내부 ID ≥ 93 (쇠링 OD91 + 여유). 마운트 v7 외곽은 약 Ø70(R35)이니 아래 통은 그보다 크게
-- 마운트 ↔ 하우징: M3 ×4 직접 체결 + 센터링 턱 (토크는 이 면으로)
-- 스테이터 전선 콩모양 장공: 마운트와 동일 위치 하우징 바닥에도 필요 (R31.5, 폭 4, 24°)
-- 위 통: 96T m1 링기어 일체 (프린트 치간 클리어 0.1~0.15). 하우징 외경 목표 ~110 (스펙)
-- 캐리어 출력 베어링: 61812-2RS (60×78×10). 하우징 뚜껑 ㄷ홈 + M3 클램프 링. 시트 벽 5 mm + 리브. 시트 시험링 Ø77.8 / 78.0 / 78.2 먼저 출력
-- 캐리어: 하판 + 상판 + 핀 + 기둥 3. 상판 Ø60 보스 → 61812. v1은 61812 하나, 하우징에 아래쪽 61812 자리만 비워 둠
-- 행성 핀 PCD: 중심거리 27 mm (12T+42T)/2 × m1
-- PCB: 마운트 아랫면 기존 M3 인서트(PCD40 45°×4)에 스탠드오프로 직접 고정 (하우징 X). MT6701 에어갭 0.5~2.0 (권장 1.0). SOP-8 보드 Ø72, M3 PCD40 45°×4 → 황동 M3×20 또는 19+0.5 와셔
-- 동심: 엔코더/마운트 0.3 mm 이내. 갭은 심으로 조절
-- 그리스: NLGI 2, 기어실 1/3. 칸막이 + 미로 실 0.3 mm. 이음새 O링/RTV. 기어실 벽 4겹 인필 100%
-- 통풍구: v1은 막힌 채. 열 테스트 후 보드 칸만 망/루버 (기어실·61812 주변 제외)
+## Items that can be CAD'd now (confirmed)
+- Material: two PA6-CF drums (lower drum + upper drum)
+- Lower drum: fastened to the mount, internal ID ≥ 93 (steel ring OD91 + clearance). Mount v7 outline is about Ø70 (R35), so the lower drum must be larger than that
+- Mount ↔ housing: M3 ×4 direct fastening + centering ledge (torque goes through this face)
+- Stator-wire kidney slot: also needed in the housing floor at the same location as the mount (R31.5, width 4, 24°)
+- Upper drum: integrated 96T m1 ring gear (print tooth-space clearance 0.1~0.15). Housing OD target ~110 (spec)
+- Carrier output bearing: 61812-2RS (60×78×10). Housing lid U-groove + M3 clamp ring. Seat wall 5 mm + ribs. Print seat test rings Ø77.8 / 78.0 / 78.2 first
+- Carrier: lower plate + upper plate + pins + 3 posts. Upper-plate Ø60 boss → 61812. v1 uses one 61812; only a lower 61812 location is left empty in the housing
+- Planet pin PCD: center distance 27 mm (12T+42T)/2 × m1
+- PCB: fastened directly with standoffs to the existing M3 inserts on the underside of the mount (PCD40 45°×4) (not to the housing). MT6701 air gap 0.5~2.0 (recommended 1.0). SOP-8 board Ø72, M3 PCD40 45°×4 → brass M3×20 or 19+0.5 washer
+- Concentricity: encoder/mount within 0.3 mm. Gap adjusted with shims
+- Grease: NLGI 2, fill 1/3 of the gear chamber. Partition + labyrinth seal 0.3 mm. Joint O-ring/RTV. Gear-chamber walls 4 loops, 100% infill
+- Vents: closed in v1. After thermal testing, mesh/louvers only in the board compartment (exclude gear chamber and 61812 area)
 
-## 플레이스홀더로 두고 나중에 맞출 것
-- 스테이터 OD / 높이 (캘리퍼). 축방향 스택·로터 허브 높이만 영향. ID≥93·마운트 체결·링기어·61812는 지금 진행 가능
-- 행성 42T 치폭/외경, 링기어 모듈 m1 실물 확인
-- 셋스크류 렌치 접근 (캐리어 올리기 전)
-- Ø32 플랜지 ↔ 로터 뚜껑 실물 맞춤
+## Leave as placeholders and fit later
+- Stator OD / height (calipers). Affects only the axial stack and rotor hub height. ID≥93, mount fastening, ring gear, and 61812 can proceed now
+- 42T planet face width/OD, confirm physical ring-gear module m1
+- Set-screw wrench access (before installing the carrier)
+- Physical fit of Ø32 flange ↔ rotor lid
 
-## Fusion 추천 순서
-1. New Component `housing_lower`: 원통 ID93+, 바닥에 마운트 M3×4 + 센터링 턱 + 콩모양 장공
-2. New Component `housing_upper`: 96T 링기어 내치 + 61812 시트(시험링 공차 3종 중 하나)
-3. 마운트 v7 STEP 삽입 → Joint로 체결면만 맞춰 간섭 확인
-4. 캐리어 하·상판 러프 (박스/원판) → 61812 보스만 정확히
-5. STEP + 단면 스크린샷을 8110 작업 폴더로
+## Recommended Fusion order
+1. New Component `housing_lower`: cylinder ID93+, mount M3×4 + centering ledge + kidney slot in the floor
+2. New Component `housing_upper`: 96T internal ring gear + 61812 seat (one of the three test-ring tolerances)
+3. Insert mount v7 STEP → Joint only the fastening faces and check interference
+4. Rough carrier lower and upper plates (box/disk) → only the 61812 boss needs to be exact
+5. Put STEP + section screenshots in the 8110 work folder
 
-## 하지 말 것
-- 스테이터 높이 추측으로 로터/축 다시 깎기
-- C링 홈 직접 파기 (체크리스트 금지)
-- 소프트웨어/펌웨어 PR 손보기 (하드웨어 우선)
+## Do not
+- Recut the rotor/shaft based on a guessed stator height
+- Cut a C-ring groove yourself (forbidden by the checklist)
+- Touch software/firmware PRs (hardware first)

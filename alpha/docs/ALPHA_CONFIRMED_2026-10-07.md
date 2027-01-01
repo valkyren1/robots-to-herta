@@ -41,34 +41,34 @@
 - 8110 stator real height, tooth body width (measure).
 - Sun gear CNC quote. Carbon-steel tube source.
 
-- 자석 구매 링크 (10×5×2 N52, 200개 옵션 약 25,000원, 기본 표시는 20pcs): https://ko.aliexpress.com/item/1005013031522968.html
+- Magnet purchase link (10×5×2 N52, 200-piece option about 25,000 KRW, default listing is 20 pcs): https://ko.aliexpress.com/item/1005013031522968.html
 
-- 행성기어 품번 (JLCMC S45C 흑착색, 모듈 1, 42T, 폭 10, A타입, 구멍 16 mm): CCLD-C2E1-CF-1.0-42-B10-A-P16 / 10개 구매 (개당 $2.12, 배송비 약 $10.10)
+- Planet gear part number (JLCMC S45C black finish, module 1, 42T, width 10, A type, bore 16 mm): CCLD-C2E1-CF-1.0-42-B10-A-P16 / buy 10 ( $2.12 each, shipping about $10.10)
 
-- 6010: 판매 페이지 사진에서 이빨 24개 확인(실물 재확인 필요) → 24슬롯 가정, 자석 28개, 18턴 2×0.49 mm, 와이 결선, 백아이언 링 ID 약 67.5 mm. 다리당 2개, 2~3개 구매.
-- 무릎: 6010 + 벨트 1:1 + 볼스크류 1210 + 푸시로드 (knee_v1_concept.png)
+- 6010: 24 teeth confirmed from the listing photos (physical recheck still needed) → assume 24 slots, 28 magnets, 18 turns 2×0.49 mm, wye connection, back-iron ring ID about 67.5 mm. 2 per leg, buy 2~3.
+- Knee: 6010 + belt 1:1 + ball screw 1210 + pushrod (knee_v1_concept.png)
 
-## 모터/액추에이터 구조 확정 (2026-10-08)
-- 아웃러너: 스테이터를 하우징 중심 기둥에 고정, 컵형 로터(탄소강 CNC 링 + 자석 + PA6-CF 허브)가 바깥에서 회전
-- 썬기어+짧은 축+플랜지 일체형 CNC(S45C) 1개, 플랜지를 M3 볼트 3~4개(볼트 원 지름 20 mm 이상, 황동 인서트, 센터링 보스)로 로터 뚜껑에 고정
-- 유성기어는 로터 뚜껑 쪽 바로 앞에 배치(축이 스테이터를 관통하지 않음)
-- 링기어 96T는 하우징에 고정(하우징과 일체 출력 가능), 행성기어 3개의 핀이 출력 캐리어를 돌림, 캐리어는 큰 베어링 위에서 회전. 감속비 1 + 96/12 = 9
-- 재료: 기본 PA6-CF. 열 테스트 후 문제가 생긴 부품만 JLC(PA12-CF/알루미늄 CNC 등)로 견적
-- 열 관리: 권선에 NTC 10k, 70도에서 전류 감소, 80도에서 차단. 팬 바람은 보드 → 스테이터 → 로터 통풍구 순서로 통과
-- 무릎: 6010 + 벨트 1:1 + 볼스크류 1210 + 푸시로드
-- 서포트: PA6-CF 본체 + ASA 인터페이스(듀얼 노즐), 출력은 외부 스풀로
+## Motor/actuator structure confirmed (2026-10-08)
+- Outrunner: stator fixed to the housing center post; cup rotor (carbon-steel CNC ring + magnets + PA6-CF hub) rotates outside
+- One CNC (S45C) part integrating sun gear + short shaft + flange; flange fastened to the rotor lid with 3~4 M3 bolts (bolt circle diameter 20 mm or more, brass inserts, centering boss)
+- Planetary gears sit immediately in front of the rotor lid (the shaft does not pass through the stator)
+- 96T ring gear is fixed to the housing (can be printed integral with the housing); pins of the 3 planets turn the output carrier; the carrier rotates on a large bearing. Reduction 1 + 96/12 = 9
+- Material: PA6-CF by default. After thermal testing, quote only problem parts from JLC (PA12-CF / aluminum CNC, etc.)
+- Thermal management: NTC 10k on the winding, reduce current at 70 degrees, cut off at 80 degrees. Fan air passes board → stator → rotor vents in that order
+- Knee: 6010 + belt 1:1 + ball screw 1210 + pushrod
+- Supports: PA6-CF body + ASA interface (dual nozzle); print from an external spool
 
-## 축/베어링 확정 (2026-10-09)
-- 썬기어 일체 축은 중심 기둥 안 688 베어링 2개로 지지(간격 벌려 컵 로터 기울어짐 방지). 자석-스테이터 갭 약 0.5 mm.
-- 자석 흡인력 때문에 축방향 고정 필수: C클립 또는 숄더.
-- 봇이 8110 플레이스홀더 STEP을 만들지 않음. Fusion에서 직접 CAD, 막히면 스크린샷으로 클릭 가이드.
-- 단면 개념도: `actuator_section_concept.png` (로컬 작업 폴더에 저장됨).
+## Shaft/bearings confirmed (2026-10-09)
+- The sun-gear integral shaft is supported by 2 × 688 bearings inside the center post (spaced apart to limit cup-rotor tilt). Magnet-stator gap about 0.5 mm.
+- Axial retention is required because of magnet attraction: C-clip or shoulder.
+- No 8110 placeholder STEP was generated. CAD is done directly in Fusion; if stuck, use screenshots as a click guide.
+- Section concept drawing: `actuator_section_concept.png` (saved in the local work folder).
 
-## Rotor v1 확정 (2026-10-10)
-- 백아이언: 이음매 없는 탄소강 CNC 링만 (두께 2–3 mm). 컵·뚜껑은 PA6-CF 출력.
-- 자석: 42개, 2 mm 두께 × 10 mm 높이, 링 안쪽에 얇은 에폭시로 직접 부착 (플라스틱이 자석·강 사이에 끼면 안 됨).
-- 에어갭 v1: 0.5–0.75 mm → 링 ID ≈ Ø86 (갭 0.5) ~ Ø86.5 (갭 0.75). 예전 87–89 mm는 폐기.
-- JLC 견적: 스테이터 OD를 캘리퍼로 잰 뒤에 확정. 그때까지 CAD는 플레이스홀더(Ø81)로 진행.
+## Rotor v1 confirmed (2026-10-10)
+- Back-iron: seamless carbon-steel CNC ring only (thickness 2–3 mm). Cup and lid printed in PA6-CF.
+- Magnets: 42, 2 mm thick × 10 mm tall, bonded directly to the inside of the ring with thin epoxy (plastic must not sit between magnet and steel).
+- Air gap v1: 0.5–0.75 mm → ring ID ≈ Ø86 (gap 0.5) ~ Ø86.5 (gap 0.75). Older 87–89 mm discarded.
+- JLC quote: finalize after measuring stator OD with calipers. Until then CAD proceeds with a placeholder (Ø81).
 
 ## Shaft C-ring CAD dims (2026-10-11)
 - See `shaft_c_ring_8mm.md`: EQDA C nom.8 → groove d2 **7.6** (0/-0.06), width m **0.9**, land n≥**0.6**, ring t **0.8**, d3 **7.4**. Source JLCMC EQDA / JIS B 2804-2001.

@@ -1,103 +1,103 @@
-# ALPHA 8110 + 1:9 유성 공용 모듈 하우징 v1 (2026-11-15)
+# ALPHA 8110 + 1:9 planetary shared-module housing v1 (2026-11-15)
 
-SSOT는 `../8110_checklist.md`. 치수는 `actuator8110_v7_assembly.step`, `mount_v7.step`에서 직접 쟀어. 좌표는 Z-업이고, Z값은 v7 어셈블리의 Y값과 같아. 스테이터 전선 장공은 +X 방향.
-`REDUCTION.md` (이전 기록, 2026-09-06, 1:40, 5010 기준)는 예전 기록이라 반영하지 않았어. 1:9 유성만 쓰고, 사이클로이드는 없어.
+The SSOT is `../8110_checklist.md`. Dimensions were measured directly from `actuator8110_v7_assembly.step` and `mount_v7.step`. Coordinates are Z-up, and Z values match the Y values of the v7 assembly. The stator wire slot faces +X.
+`REDUCTION.md` (previous record, 2026-09-06, 1:40, 5010 basis) is an older record and was not applied. Only the 1:9 planetary is used; there is no cycloidal stage.
 
-## 파일
-| 파일 | 내용 |
+## Files
+| File | Contents |
 |---|---|
-| `housing_v1.py` | 파라미터 모델. 맨 위에 파라미터가 있고, 실행하면 STEP과 STL을 다시 뽑아 |
-| `check_v1.py` | 간섭·클리어런스 검사, 어셈블리 STEP, 질량, 렌더 |
-| `housing_lower_v1.step/.stl` | 아래 통. 바닥 + 모터실 + 이음 러그. **바닥면을 베드에 두고** 출력, 서포트 없음 |
-| `housing_upper_v1.step/.stl` | 위 통. 96T 링기어 일체 + 61812 시트 + 브래킷 플랜지. **플랜지면을 베드에 두고** 출력, 서포트 없음 |
-| `housing_partition_v1.*` | 칸막이 판. 기어실과 모터실을 나누고 미로 실 역할. 평판으로 출력 |
-| `housing_clampring_v1.*` | 61812 바깥 레이스를 누르는 링 |
-| `housing_boardcover_v1.*` | PCB 커버 컵. 케이블 출구 노치 포함 |
-| `housing_v1_assembly.step` | 하우징 + v7 부품 + PLACEHOLDER(캐리어, 핀, 행성 42T, 61812, PCB 외곽, 스탠드오프, 무릎 풀리 공간). 검사용이라 출력하지 마 |
-| `housing_v1_section.png` | 축 단면 (XZ) |
-| `housing_v1_iso*.png`, `housing_*_v1_iso.png` | 외형, 1/4 컷어웨이, 부품별 그림 |
-| `check_results.json`, `mass.json`, `check_log.txt` | 검사 결과 원본 |
+| `housing_v1.py` | Parametric model. Parameters are at the top; running it regenerates STEP and STL |
+| `check_v1.py` | Interference and clearance checks, assembly STEP, mass, renders |
+| `housing_lower_v1.step/.stl` | Lower drum. Floor + motor chamber + joint lugs. Print **with the floor on the bed**, no supports |
+| `housing_upper_v1.step/.stl` | Upper drum. Integrated 96T ring gear + 61812 seat + bracket flange. Print **with the flange face on the bed**, no supports |
+| `housing_partition_v1.*` | Partition plate. Separates the gear chamber from the motor chamber and acts as a labyrinth seal. Print as a flat plate |
+| `housing_clampring_v1.*` | Ring that clamps the 61812 outer race |
+| `housing_boardcover_v1.*` | PCB cover cup. Includes a cable-exit notch |
+| `housing_v1_assembly.step` | Housing + v7 parts + PLACEHOLDER (carrier, pins, 42T planets, 61812, PCB outline, standoffs, knee pulley space). For checking only; do not print |
+| `housing_v1_section.png` | Axial section (XZ) |
+| `housing_v1_iso*.png`, `housing_*_v1_iso.png` | Exterior, 1/4 cutaway, and per-part views |
+| `check_results.json`, `mass.json`, `check_log.txt` | Raw check results |
 
-> 위 통과 아래 통 사이를 칸막이 판으로 따로 뺀 이유: 칸막이를 어느 통에 붙여도 Ø99 브리지가 생겨서 서포트 없이 출력할 수 없어. 판으로 빼고, 이 판이 두 통의 센터링도 같이 맡게 했어.
+> Why the partition between the upper and lower drums is a separate plate: attaching the partition to either drum creates a Ø99 bridge that cannot be printed without supports. It was made a plate, and that plate also centers the two drums.
 
-## 측정값 (v7 STEP 기준)
-- **로터 외경은 Ø96**이야 (rotor_v6b_hub_cap 컵). 쇠링 Ø91은 그 안쪽에 있어. 그래서 아래 통 ID는 "≥93"이 아니라 **Ø99**로 잡았어 (반경 여유 1.5).
-- 로터 z −0.5~23, 커플링 플랜지 윗면 z28.3 (r16), 썬 z28.3~46.3 (팁 Ø13.98), 셋스크류 z34.3
-- 마운트 v7: 퍽 Ø57.9, 두께 z1~13. 플랜지 Ø70, z1~3. 아랫면 보스 Ø22, z −4~1. PCB 구멍 Ø4, PCD40, 45°. 장공 R31.5 / 폭 4 / 24°
-- 스테이터 r29.25~40.5, z3~13
+## Measured values (from the v7 STEP)
+- **Rotor OD is Ø96** (rotor_v6b_hub_cap cup). The steel ring Ø91 sits inside it. Therefore the lower-drum ID was set to **Ø99**, not "≥93" (radial clearance 1.5).
+- Rotor z −0.5~23, coupling flange top z28.3 (r16), sun z28.3~46.3 (tip Ø13.98), set screw z34.3
+- Mount v7: puck Ø57.9, thickness z1~13. Flange Ø70, z1~3. Bottom boss Ø22, z −4~1. PCB holes Ø4, PCD40, 45°. Slot R31.5 / width 4 / 24°
+- Stator r29.25~40.5, z3~13
 
-## 주요 치수
-| 항목 | 값 |
+## Key dimensions
+| Item | Value |
 |---|---|
-| 통 외경 / 아래 통 내경 | Ø107 / Ø99 (벽 4.0) |
-| 링기어 | 96T m1 20°, 치폭 12 (z35.2~47.2, 행성 B10 위아래 1 mm). 팁 Ø94.4 (+0.2), 이뿌리 Ø98.9 (+0.2), 치간 +0.25 (`RING_BACKLASH`). 링 주변 최소 벽 4.05 |
-| 행성 / PCD | 42T B10, z36.2~46.2 (가정). 중심거리 27 |
-| 61812 시트 | Ø78.0 × 10 (z57.9~67.9), 받침 턱 Ø73. 시트 벽 6. 시험링 77.8/78.0/78.2 먼저 출력 |
-| 클램프 링 | Ø75.2/Ø90 × 3, M3 × 6, PCD84 (위 통에 인서트) |
-| 마운트 센터링 | 바닥 중앙 구멍 Ø22.2가 마운트 보스 Ø22를 잡아 (반경 0.1 → 동심 0.3 이내) |
-| 마운트 ↔ 하우징 | **M3 × 4, PCD46, 0/90/180/270°**. 바닥 아래에서 체결하고 카운터보어 Ø6.5×3 (가정, 아래 참고) |
-| 바닥 | z −4.5~1 (r≤35.5, 두께 5.5). r35.5 바깥은 z −1.5까지 내림 (두께 3, 로터 밑 축방향 1.0) |
-| 장공 | R31.5 / 폭 4 / 24°, +X (마운트 v7과 같은 위치) |
-| PCB 스탠드오프 구멍 | Ø7.5, PCD40, 45° (마운트 쪽 기존 황동 스탠드오프가 바닥을 관통) |
-| 통 이음 | z31.8. M3 × 8, PCD117, 22.5°+45°n (위 플랜지 Ø3.4 관통 → 아래 러그 인서트) |
-| **표준 브래킷 플랜지** | 위 통 플랜지 Ø126 × 4. **M4 × 8, PCD117, 0°+45°n**, Ø4.5 관통 + 너트 (플랜지 아래쪽 러그 사이로 손 들어감). 45° 단위로 돌려 달 수 있어서 힙 피치·힙 롤·무릎 공용 |
-| 하드스톱 | 볼트 체결식 스톱 블록 자리 4개 (45°+90°n). 패드 윗면 z60, M3 인서트 2개씩 |
-| 칸막이 | Ø102.8 × 3 (z29.8~32.8). 썬 팁과 반경 0.29~0.31 (미로 실 0.3). 윗면 홈 r11.7~13.3 깊이 1 (캐리어 립용 2차 미로) |
-| 통풍구 자리 | 아래 통 90°/270°, z3~20 평면 (벽 3.0). v1은 막혀 있어. 기어실·61812 주변 제외 |
-| 보드 커버 | Ø80 × 25 (z −29.6~−4.5). PCB 아래 M-F 스탠드오프 7 mm에 M3×6으로 고정. 케이블 노치 14×8, 180° |
-| 전체 길이 | z −29.6~67.9 = 97.5 (캐리어 출력면 포함하면 약 104) |
-| 인서트 구멍 | M3 Ø4.2×5.5 (**미검증, 쿠폰부터**), M4 Ø5.6 (현재 미사용) |
+| Drum OD / lower drum ID | Ø107 / Ø99 (wall 4.0) |
+| Ring gear | 96T m1 20°, face width 12 (z35.2~47.2, 1 mm above and below planet B10). Tip Ø94.4 (+0.2), root Ø98.9 (+0.2), tooth space +0.25 (`RING_BACKLASH`). Minimum wall around the ring 4.05 |
+| Planets / PCD | 42T B10, z36.2~46.2 (assumed). Center distance 27 |
+| 61812 seat | Ø78.0 × 10 (z57.9~67.9), support ledge Ø73. Seat wall 6. Print test rings 77.8/78.0/78.2 first |
+| Clamp ring | Ø75.2/Ø90 × 3, M3 × 6, PCD84 (inserts in the upper drum) |
+| Mount centering | Floor center hole Ø22.2 captures the mount boss Ø22 (radius 0.1 → concentricity within 0.3) |
+| Mount ↔ housing | **M3 × 4, PCD46, 0/90/180/270°**. Fastened from below the floor with counterbore Ø6.5×3 (assumed; see below) |
+| Floor | z −4.5~1 (r≤35.5, thickness 5.5). Outside r35.5 the floor drops to z −1.5 (thickness 3, axial 1.0 under the rotor) |
+| Slot | R31.5 / width 4 / 24°, +X (same location as mount v7) |
+| PCB standoff holes | Ø7.5, PCD40, 45° (existing brass standoffs on the mount side pass through the floor) |
+| Drum joint | z31.8. M3 × 8, PCD117, 22.5°+45°n (upper flange Ø3.4 through → lower lug inserts) |
+| **Standard bracket flange** | Upper-drum flange Ø126 × 4. **M4 × 8, PCD117, 0°+45°n**, Ø4.5 through + nuts (hands reach between the lugs under the flange). Can be rotated in 45° steps, so hip pitch, hip roll, and knee share it |
+| Hard stops | 4 bolt-on stop-block locations (45°+90°n). Pad top z60, 2 M3 inserts each |
+| Partition | Ø102.8 × 3 (z29.8~32.8). Radial 0.29~0.31 to the sun tip (labyrinth seal 0.3). Top groove r11.7~13.3 depth 1 (secondary labyrinth for the carrier lip) |
+| Vent locations | Lower drum 90°/270°, z3~20 flats (wall 3.0). Closed in v1. Excludes the gear chamber and 61812 area |
+| Board cover | Ø80 × 25 (z −29.6~−4.5). Fastened with M3×6 to 7 mm M-F standoffs under the PCB. Cable notch 14×8, 180° |
+| Overall length | z −29.6~67.9 = 97.5 (about 104 including the carrier output face) |
+| Insert holes | M3 Ø4.2×5.5 (**unverified, coupon first**), M4 Ø5.6 (currently unused) |
 
-### 출력 쪽 표준 (캐리어는 이번 범위 아님, 자리만 확보)
-- 캐리어 보스 Ø60 → 61812 내륜. 출력 플랜지 Ø70, z68.4~74.4 (외륜 피함)
-- 제안 출력면: M4 × 8, PCD56 + 센터 파일럿 + Ø16 관통 (배선 통과용)
-- 무릎 역할: 출력면 위에 Ø50×20 풀리 공간 확보 (HTD 2:1까지, 합계 1:18). 텐셔너는 브래킷 플랜지 M4 패턴 사용. 1:12 단단 설계는 안 함
+### Print-side standards (the carrier is out of scope this time; space is reserved)
+- Carrier boss Ø60 → 61812 inner race. Output flange Ø70, z68.4~74.4 (clears the outer race)
+- Proposed output face: M4 × 8, PCD56 + center pilot + Ø16 through-hole (for wiring)
+- Knee role: Ø50×20 pulley space reserved above the output face (up to HTD 2:1, total 1:18). The tensioner uses the bracket-flange M4 pattern. A 1:12 single-stage design was not made
 
-## 간섭 검사 결과 (최소 거리, mm)
-| 쌍 | 값 |
+## Interference check results (minimum distance, mm)
+| Pair | Value |
 |---|---|
-| 로터 ↔ 아래 통 | **1.0** (바닥 축방향). 반경 1.5 |
-| 로터 ↔ 칸막이 | 4.5 |
-| 커플링 ↔ 칸막이 | 1.5 |
-| 썬 ↔ 칸막이 (미로) | **0.29** |
-| 스테이터 ↔ 아래 통 | 4.5 (엔드턴 제외) |
-| 마운트 ↔ 아래 통 | 0.1 (스피곳 반경), 겹침 0 |
-| 캐리어 placeholder ↔ 위 통 링 | **4.0** |
-| 캐리어 ↔ 칸막이 | 0.3 (립 미로) |
-| 행성 ↔ 캐리어 판 | 0.5 |
-| 행성 ↔ 링 (위상 맞춤) | 겹침 0. 백래시 0.26 mm (피치원, 행성 회전 0.7°) |
-| PCB 외곽 ↔ 보드 커버 | **1.0** |
-| PCB 외곽 ↔ 아래 통 | 12.9 |
-| PCB 외곽 ↔ 자석 캡 | 2.6 |
-| 스탠드오프 ↔ 바닥 구멍 | 0.58 |
-| 부품끼리 겹침 | 모두 0 |
+| Rotor ↔ lower drum | **1.0** (floor, axial). Radial 1.5 |
+| Rotor ↔ partition | 4.5 |
+| Coupling ↔ partition | 1.5 |
+| Sun ↔ partition (labyrinth) | **0.29** |
+| Stator ↔ lower drum | 4.5 (excluding end turns) |
+| Mount ↔ lower drum | 0.1 (spigot radius), overlap 0 |
+| Carrier placeholder ↔ upper drum ring | **4.0** |
+| Carrier ↔ partition | 0.3 (lip labyrinth) |
+| Planets ↔ carrier plates | 0.5 |
+| Planets ↔ ring (phased) | overlap 0. Backlash 0.26 mm (pitch circle, planet rotation 0.7°) |
+| PCB outline ↔ board cover | **1.0** |
+| PCB outline ↔ lower drum | 12.9 |
+| PCB outline ↔ magnet cap | 2.6 |
+| Standoffs ↔ floor holes | 0.58 |
+| Overlap between parts | all 0 |
 
-## 예상 출력 질량 (PA6-CF 1.2 g/cm³)
-벽이 4 mm 안팎이라 4겹 벽이면 사실상 꽉 차. 그래서 인필 설정과 상관없이 거의 솔리드로 계산했어.
-| 부품 | g |
+## Estimated print mass (PA6-CF 1.2 g/cm³)
+Walls are around 4 mm, so 4 wall loops are essentially solid. Mass was therefore calculated as nearly solid regardless of infill setting.
+| Part | g |
 |---|---|
-| 아래 통 | ~88 |
-| 위 통 (기어실 100%) | ~98 |
-| 칸막이 (100%) | ~29 |
-| 클램프 링 | ~7 |
-| 보드 커버 | ~28 |
-| **합계** | **~250 g** (캐리어 제외) |
+| Lower drum | ~88 |
+| Upper drum (gear chamber 100%) | ~98 |
+| Partition (100%) | ~29 |
+| Clamp ring | ~7 |
+| Board cover | ~28 |
+| **Total** | **~250 g** (excluding carrier) |
 
-HEXAPOD_MASS 예산이 하우징+캐리어 80~150 g이라 **예산을 넘어**. v2에서 줄일 곳: 플랜지를 전체 링 대신 러그로, 칸막이를 2.5 mm로 얇게, 보드 커버를 1.6 mm로, 61812 시트 리브 포켓.
+The HEXAPOD_MASS budget for housing+carrier is 80~150 g, so this **exceeds the budget**. Places to reduce in v2: lugs instead of a full-ring flange, thin the partition to 2.5 mm, board cover to 1.6 mm, rib pockets in the 61812 seat.
 
-## 가정 (파라미터로 노출)
-1. **마운트 ↔ 하우징 볼트 패턴 M3×4 PCD46 (0/90/180/270)**: 기록에 확정값이 없어. 마운트 v7에는 이 구멍이 없으니 **마운트 아랫면에 인서트 구멍 4개를 추가해야 해 (마운트 v8)**. PCB 구멍(PCD40 45°)과 장공은 피했어.
-2. 하우징 바닥이 마운트 바로 아래에 있고, PCB는 그 밑에 있어. 체크리스트의 "하우징 바닥에도 장공"에 맞춘 구조야. 스탠드오프는 기존대로 마운트 인서트에서 바닥을 관통해서 MT6701 갭은 그대로야.
-3. 행성 위치 z36.2~46.2: 썬 셋스크류 구멍 윗끝 z35.95를 피해서 썬 윗끝 z46.3까지.
-4. 링 치간 +0.25, 팁/이뿌리 +0.2: 프린트 공차 추정값이야. 쿠폰으로 확인해야 해.
-5. PCB 부품 높이: 아랫면 ≤6, 윗면 ≤1.6 (STEP 대기 중).
-6. 이음 실링은 RTV 랜드야 (OD107에서는 O링 홈 자리가 없어서 v2로 넘김).
-7. 조립 순서: 마운트+로터 → 칸막이 → 썬 위에 캐리어와 행성 → 위 통을 내려서 물림 → 61812 → 클램프 링. 행성은 아래에서 들어가야 해 (위쪽 Ø78 구멍으로는 안 들어가).
-8. 배선 통과: 축에는 썬과 축이 있어서 하우징 관통은 불가능해. 캐리어 Ø16 관통과 외부 케이블 클립으로 대신해.
+## Assumptions (exposed as parameters)
+1. **Mount ↔ housing bolt pattern M3×4 PCD46 (0/90/180/270):** no confirmed value is in the records. Mount v7 does not have these holes, so **4 insert holes must be added on the underside of the mount (mount v8)**. PCB holes (PCD40 45°) and the slot were avoided.
+2. The housing floor sits directly under the mount, and the PCB is below that. This matches the checklist item "slot also in the housing floor". Standoffs still pass from the mount inserts through the floor, so the MT6701 gap is unchanged.
+3. Planet position z36.2~46.2: avoids the top of the sun set-screw hole z35.95, up to the sun top z46.3.
+4. Ring tooth space +0.25, tip/root +0.2: estimated print tolerances. Confirm with coupons.
+5. PCB part height: bottom ≤6, top ≤1.6 (waiting on STEP).
+6. Joint sealing is an RTV land (no room for an O-ring groove at OD107, deferred to v2).
+7. Assembly order: mount+rotor → partition → carrier and planets onto the sun → lower the upper drum to mesh → 61812 → clamp ring. Planets must enter from below (they do not fit through the upper Ø78 hole).
+8. Wiring pass-through: the sun and shaft occupy the axis, so a housing through-hole is not possible. Use the carrier Ø16 through-hole and an external cable clip instead.
 
-## 재야 할 것 / 미결
-1. **마운트 볼트 패턴 확정** (PCD46 M3×4로 갈지). 정하면 마운트 v8에 인서트 구멍을 추가해야 해.
-2. **권선 후 스테이터 엔드턴이 z3 아래로 얼마나 내려오는지**: 마운트 플랜지(r≤35) 아래는 여유 0, 그 바깥은 4.5 mm.
-3. **행성 42T 실물 치폭·외경, 행성 높이**: 셋스크류와 0.25 mm 차이라서 확인이 필요해. 링기어 공차 쿠폰도 출력해 봐.
-4. M3 인서트 사양 (외경·길이) → `M3_INSERT_D`
-5. 질량 예산 초과(~250 g)를 받아들일지, v2에서 줄일지
+## Items to measure / open
+1. **Confirm the mount bolt pattern** (whether to use PCD46 M3×4). Once decided, add insert holes to mount v8.
+2. **How far stator end turns drop below z3 after winding:** clearance under the mount flange (r≤35) is 0; outside that it is 4.5 mm.
+3. **Actual 42T planet face width, OD, and planet height:** only 0.25 mm from the set screw, so confirmation is needed. Also print ring-gear tolerance coupons.
+4. M3 insert specification (OD and length) → `M3_INSERT_D`
+5. Whether to accept the mass-budget overrun (~250 g) or reduce it in v2
