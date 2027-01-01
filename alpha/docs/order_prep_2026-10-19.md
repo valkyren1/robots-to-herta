@@ -1,59 +1,59 @@
-# ALPHA 오늘의 주문 준비 목록 (2026-10-19, 주문 실행 아님)
+# ALPHA order-prep list for today (2026-10-19, not an order)
 
-> SSOT: `8110_checklist.md`. 이 파일은 결제 전 확인용이다. 아무것도 주문하지 않았다.
-> 표기: **[기록 확정]** = 기존 기록이 사양을 뒷받침 / **[결정 필요]** = 수량·사양·소스를 직접 정해야 함.
+> SSOT: `8110_checklist.md`. This file is for checking before payment. Nothing was ordered.
+> Labels: **[record confirmed]** = existing records support the spec / **[decision needed]** = quantity, spec, or source must be decided directly.
 
-## 1. 행성기어 치폭 충돌 — 해소
+## 1. Planet face-width conflict — resolved
 
-| 기록 | 값 | 성격 |
+| Record | Value | Nature |
 |---|---|---|
-| 8110_checklist 2026-10-16 + ALPHA_CONFIRMED 품번 CCLD-...-B10-A-P16 | 행성 B=10 | 행성 자체 치폭, 2곳 일치 |
-| 8110_checklist 썬기어 항목 | 물림은 위쪽 10~12 mm만 | 셋스크류(플랜지 위 6 mm) 회피 구간 |
-| sun12t.py / v7 스택 | 썬 길이 18 mm | 썬 전체 길이 (물림 구간 아님) |
-| ALPHA_SPEC 2026-09-25 | 잇폭 16 mm | 썬/링 쪽 전체 폭 기록. 스펙도 "잇폭 확정"을 미결로 남김 |
-| lathe_quote 2026-10-12 (superseded) | 썬 치면 약 15 mm (B10+5) | 폐기된 일체형 썬 견적용 여유값 |
+| 8110_checklist 2026-10-16 + ALPHA_CONFIRMED part number CCLD-...-B10-A-P16 | Planet B=10 | Planet face width itself; two sources agree |
+| 8110_checklist sun-gear item | Mesh only on the upper 10~12 mm | Zone that avoids the set screw (6 mm above the flange) |
+| sun12t.py / v7 stack | Sun length 18 mm | Full sun length (not the mesh zone) |
+| ALPHA_SPEC 2026-09-25 | Tooth width 16 mm | Full-width record on the sun/ring side. The spec also left "confirm tooth width" open |
+| lathe_quote 2026-10-12 (superseded) | Sun tooth face about 15 mm (B10+5) | Allowance used for the discarded integral-sun quote |
 
-**결정: B=10.** 이유: 물림 구간이 10~12 mm로 제한돼 B12의 추가 폭이 닿지 않고, 688ZZ 2개(10 mm) 스택과 B10이 면일치하며, B12는 캐리어 판 간격/스페이서를 건드린다. 품번 `CCLD-C2E1-CF-1.0-42-B10-A-P16`, 3+예비1=4개.
+**Decision: B=10.** Reasons: the mesh zone is limited to 10~12 mm so the extra width of B12 does not engage; two 688ZZ (10 mm) match B10 flush; B12 would change carrier-plate spacing/spacers. Part number `CCLD-C2E1-CF-1.0-42-B10-A-P16`, 3+1 spare=4 pieces.
 
-## 2. 황동 인서트 — 열린 항목
+## 2. Brass inserts — open item
 
-- 필요 위치 (기록): 로터 뚜껑 썬-플랜지 M3×3~4 (PCD≥20, 구 CAD는 PCD26·구멍 Ø4×7), 마운트 PCB용 M3 인서트 PCD40×4.
-- 기록에 없는 것: 인서트 외경/길이, heat-set용 출력 구멍 지름. 마운트↔하우징 M3×4는 "직접 체결" 기록이라 인서트 여부는 미결.
-- 제안 (미검증 — 쿠폰 출력으로 확인할 것): M3 heat-set 길이 ~5 mm급, 외경 Ø4.5~4.7 mm급, 출력 구멍 Ø4.2 mm부터.
-- 수량 산정: 설치 4(로터)+4(마운트)=8 → 쿠폰/실패 4 + 예비 8 = 20개 팩 1개.
+- Required locations (records): rotor lid sun-flange M3×3~4 (PCD≥20; old CAD PCD26, hole Ø4×7), mount PCB M3 inserts PCD40×4.
+- Not in the records: insert OD/length, printed hole diameter for heat-set. Mount↔housing M3×4 is recorded as "direct fastening", so whether inserts are used is undecided.
+- Proposal (unverified — confirm with a coupon print): M3 heat-set, length ~5 mm class, OD Ø4.5~4.7 mm class, printed hole Ø4.2 mm to start.
+- Quantity: install 4 (rotor)+4 (mount)=8 → coupon/failures 4 + spare 8 = one 20-piece pack.
 
-## 3. 통합 구매 목록
+## 3. Combined purchase list
 
 ### JLCMC
-| 품목 | 사양/수량 | 용도 | 상태 |
+| Item | Spec/qty | Use | Status |
 |---|---|---|---|
-| 백아이언 링 | ADQC-C2E1-JN-D91-d86-T11-Vd, S45C 흑색, 안지름 H7, ×1 (최소) | 로터 백아이언, 자석 부착면 | [기록 확정] 사양. ×1($7.50) vs ×10($3.59/개) 수량은 [결정 필요] — 테스트 초과 최종수량은 KV/열 테스트 후 확정 기록 있음 |
-| 직선축 | BACA Ø6 S45C L58, 표면처리 None, ×2 | 썬/로터 축 (1 설치 + 1 예비) | [기록 확정] 사양, ×2는 장바구니안 |
-| 베어링 | 686ZZ (6×13×5) ×4 | 마운트 축 지지 (2 설치 + 예비) | [기록 확정] |
-| 베어링 | 688ZZ (8×16×5, SUJ2 P6, 양면 더스트커버) ×8~10 | 행성기어당 2개 (기어 4개분 8 + 예비) | [기록 확정] |
-| 행성기어 | CCLD-C2E1-CF-1.0-42-B10-A-P16 (m1 42T, B10, A타입, 보어16) ×4 | 유성 플래닛 (3 설치 + 1 예비) | [기록 확정] (구 기록의 10개 구매안은 체크리스트 4개로 대체) |
-| 샤프트 칼라 | FGDA-C2E1-B-D6-T6 (Ø12×6, M4×2) ×2 | 축 고정 (1 + 예비) | [기록 확정] 사양 |
-| 슬리브 | AYHA d6 D8 L12 S45C 흑염 ×2 | Ø6축→커플링 보어8 어댑터 (1 + 예비) | [기록 확정] 사양 |
-| 출력 베어링 | 61812-2RS (=6812DDU, 60×78×10) ×1 | 캐리어 출력 지지 | [기록 확정] (하우징 v1) |
+| Back-iron ring | ADQC-C2E1-JN-D91-d86-T11-Vd, S45C black, ID H7, ×1 (minimum) | Rotor back-iron, magnet bonding face | [record confirmed] spec. ×1 ($7.50) vs ×10 ($3.59 each) quantity is [decision needed] — records say the final quantity beyond test units is confirmed after KV/thermal tests |
+| Straight shaft | BACA Ø6 S45C L58, finish None, ×2 | Sun/rotor shaft (1 installed + 1 spare) | [record confirmed] spec; ×2 is a cart plan |
+| Bearings | 686ZZ (6×13×5) ×4 | Mount shaft support (2 installed + spare) | [record confirmed] |
+| Bearings | 688ZZ (8×16×5, SUJ2 P6, double dust cover) ×8~10 | 2 per planet gear (8 for 4 gears + spare) | [record confirmed] |
+| Planet gears | CCLD-C2E1-CF-1.0-42-B10-A-P16 (m1 42T, B10, A type, bore 16) ×4 | Planetary planets (3 installed + 1 spare) | [record confirmed] (the old 10-piece purchase plan is replaced by 4 in the checklist) |
+| Shaft collar | FGDA-C2E1-B-D6-T6 (Ø12×6, M4×2) ×2 | Shaft retention (1 + spare) | [record confirmed] spec |
+| Sleeve | AYHA d6 D8 L12 S45C black oxide ×2 | Ø6 shaft → coupling bore 8 adapter (1 + spare) | [record confirmed] spec |
+| Output bearing | 61812-2RS (=6812DDU, 60×78×10) ×1 | Carrier output support | [record confirmed] (housing v1) |
 
 ### AliExpress
-| 품목 | 사양/수량 | 용도 | 상태 |
+| Item | Spec/qty | Use | Status |
 |---|---|---|---|
-| 플랜지 커플링 | 45# Ø32 플랜지, Ø16 허브 H13, 보어8, M4 셋×2, ×2 | 축→썬 연결 (1 + 예비) | [기록 확정] 사양 |
-| 썬기어 | 12T m1 보어6 ×2 | 유성 썬, 뒤집어 장착 (1 + 예비) | [기록 확정] 사양 |
+| Flange coupling | 45# Ø32 flange, Ø16 hub H13, bore 8, M4 set×2, ×2 | Shaft→sun connection (1 + spare) | [record confirmed] spec |
+| Sun gear | 12T m1 bore 6 ×2 | Planetary sun, mounted inverted (1 + spare) | [record confirmed] spec |
 
-### 기타 / 소모품 (기록이 뒷받침하는 것만)
-| 품목 | 내용 | 상태 |
+### Other / consumables (only items supported by records)
+| Item | Contents | Status |
 |---|---|---|
-| 황동 인서트 M3 | 위 2절 참조. 20개 팩 1개안 | [결정 필요] 사양 미확정, 제안은 미검증 |
-| 황동 스탠드오프 M3×20 ×4 | MT6701 보드 고정 (또는 19+0.5 와셔안) | [기록 확정] (체크리스트) |
-| M4 셋스크류 | 썬용 M4×4 DIN916 컵포인트; 커플링/칼라용은 각 부품 동봉 여부 확인 | [기록 확정] 썬 사양. 소스/동봉은 [결정 필요] |
-| Loctite 243 / 641·603 | 칼라 243, 썬 641/603 (638 금지) | [기록 확정] 종류. 구매처는 [결정 필요] |
-| 그리스 NLGI 2 | 기어실 1/3 충전 | [기록 확정] 종류만 |
-| 행성 핀 Ø8 강철 ×3 | 캐리어 상/하판 고정 (ALPHA_CONFIRMED: 경화 다월 m6) | [기록 확정] 지름만. **길이는 캐리어 스택 확정 후** [결정 필요] — 오늘 목록에 길이 임의로 넣지 말 것 |
-| 자석 N52 10×5×2 | 로터당 42개, 기록상 ~50개 구매안/200개 옵션 링크 | [기록 확정] 사양. 이미 샀는지 [결정 필요] — 오늘 장바구니안에는 없었음 |
+| Brass inserts M3 | See section 2. One 20-piece pack plan | [decision needed] spec not confirmed; proposal unverified |
+| Brass standoffs M3×20 ×4 | MT6701 board mounting (or 19+0.5 washer plan) | [record confirmed] (checklist) |
+| M4 set screws | Sun: M4×4 DIN916 cup point; for coupling/collar, check whether each part includes them | [record confirmed] sun spec. Source/inclusion is [decision needed] |
+| Loctite 243 / 641·603 | Collar 243, sun 641/603 (638 forbidden) | [record confirmed] type. Seller is [decision needed] |
+| Grease NLGI 2 | Fill 1/3 of the gear chamber | [record confirmed] type only |
+| Planet pins Ø8 steel ×3 | Carrier upper/lower plate retention (ALPHA_CONFIRMED: hardened dowel m6) | [record confirmed] diameter only. **Length after the carrier stack is confirmed** [decision needed] — do not put an arbitrary length on today's list |
+| Magnets N52 10×5×2 | 42 per rotor; records say buy ~50 / 200-piece option link | [record confirmed] spec. Whether already purchased is [decision needed] — they were not in today's cart plan |
 
-## 4. 기록이 없어 오늘 넣지 않은 것 (임의 추가 금지)
-- M3 볼트 길이: 마운트↔하우징 ×4, 로터 플랜지, 61812 클램프링 모두 **길이 기록 없음** → 스택 실측 후 결정.
-- JST/CAN 커넥터: 보드 J1(CAN)·J5/J6/J7 패드 언급만 있고 **커넥터 품번 기록 없음** → 넣지 않음.
-- O링/RTV (이음새 실링 기록은 있으나 규격 없음), 에폭시(자석 부착 기록은 있으나 제품명 없음): 규격 확정 후.
+## 4. Items not added today because there is no record (do not add arbitrarily)
+- M3 bolt lengths: mount↔housing ×4, rotor flange, and 61812 clamp ring all have **no length record** → decide after measuring the stack.
+- JST/CAN connectors: board J1 (CAN) and J5/J6/J7 pads are mentioned, but **no connector part-number record** → not added.
+- O-ring/RTV (joint sealing is recorded but no spec), epoxy (magnet bonding is recorded but no product name): after the spec is confirmed.

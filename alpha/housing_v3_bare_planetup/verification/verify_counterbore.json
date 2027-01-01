@@ -1,0 +1,107 @@
+{
+  "counterbore_count": 8,
+  "walls": {
+    "outer_surface": 1.4,
+    "outer_pockets": 10.107,
+    "M4_front_inserts": 14.735,
+    "front_clamp_pocket": 3.7,
+    "bearing_seat": 11.4,
+    "clamp_inserts": 6.644
+  },
+  "bolts": [
+    {
+      "i": 0,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 1,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 2,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 3,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 4,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 5,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 6,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    },
+    {
+      "i": 7,
+      "upper_and_clamp_path_overlap": 0.0,
+      "lower_hole_engagement_overlap": 0.0,
+      "bottom_clearance_probe_overlap": 0.0
+    }
+  ],
+  "removed_mm3": 574.233,
+  "added_mm3": 0.0,
+  "expected_removed_mm3": 574.233,
+  "bolt": "8x M3x40 SHCS ISO 4762",
+  "front_z": 69.6,
+  "seat_z": 62.8,
+  "depth": 6.8,
+  "grip": 35.0,
+  "engagement": 5.0,
+  "tip_z": 22.8,
+  "bottom_clearance": 1.0,
+  "head_recess": 3.8,
+  "counterbore_D": 6.2,
+  "head_D": 5.5,
+  "clearance_D": 3.4,
+  "shank_D": 3.0,
+  "minimum_wall_mm": 1.4,
+  "mass": {
+    "upper_printed_before": 140.42,
+    "upper_printed_after": 140.46,
+    "upper_solid_before": 196.73,
+    "upper_solid_after": 196.04,
+    "before_total": {
+      "bare_printed_g": 380.5,
+      "drum_only_with_7010_fan_g": 829.5,
+      "drum_only_excl_fan_g": 803.5,
+      "apples_to_apples_system_with_Al_plate_g": 864.9,
+      "vs_vertical_sidemount_907p6g_delta_g": -42.7,
+      "system_frame_as_heatsink_no_Al_plate_g": 838.6,
+      "vs_vertical_sidemount_frame_hs_delta_g": -69.0
+    },
+    "after_total": {
+      "bare_printed_g": 380.6,
+      "drum_only_with_7010_fan_g": 829.6,
+      "drum_only_excl_fan_g": 803.6,
+      "apples_to_apples_system_with_Al_plate_g": 865.0,
+      "vs_vertical_sidemount_907p6g_delta_g": -42.6,
+      "system_frame_as_heatsink_no_Al_plate_g": 838.7,
+      "vs_vertical_sidemount_frame_hs_delta_g": -69.0
+    }
+  },
+  "walls_existing_at_front_chamfer": {
+    "outer_top_chamfer_at_front_face": 0.6,
+    "front_pocket_chamfer_at_front_face": 3.2
+  },
+  "walls_note": "1.4 mm radial wall to outer surface; at the existing outer top chamfer the remaining width at the front face is 0.6 mm (unchanged from the original shallow counterbore)."
+}

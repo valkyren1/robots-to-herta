@@ -1,104 +1,104 @@
-# 8110 액추에이터 결정사항 + 체크리스트 (2026-10-13, v7 기준)
+# 8110 actuator decisions + checklist (2026-10-13, v7 basis)
 
-## 확정 부품
-- 축: JLCMC BACA Ø6 S45C 직선축 **L58**, 표면처리 None (Hard Chrome X). 축 끝 -11, 위 끝 47
-- 베어링: 686ZZ ×2 (6×13×5), 마운트 포켓 Ø13.1×5
-- 축 고정: FGDA-C2E1-B-D6-T6 칼라 (Ø12×6, M4×2) + PA6-CF 심 6.2×8×1. 플랫 + 243, 베어링 쪽으로 살짝만 밀기. C링 홈 직접 파기 금지
-- 위 스페이서: 6.2/8, 2.3 mm
-- 커플링: 알리 45# Ø32 플랜지, Ø16 허브 H13, 보어 8, M4 셋 ×2 + JLCMC AYHA 슬리브 d6 D8 **L12** (S45C 흑염). 슬릿 1개(셋 하나 아래), Ø4 구멍 1개(다른 셋)
-- 썬기어: 12T m1 보어6, **뒤집어서** 셋스크류가 플랜지 위 6 mm (행성 B10은 위쪽 10~12 mm에서만 물림). M4×4 DIN916 컵포인트 + 플랫 + 641/603 (638 X, Ø2 핀 X)
-- 자석 캡: 칼라 아래 접착, 자석 Ø6×2.5 포켓, 축 끝~자석 바닥 2.15 mm (≥2), OD14, 윗면 Ø12.05×1 홈으로 칼라 OD에 센터링 (v7 반영)
-- 쇠링: JLC 1개 주문 ($50 쿠폰), ID86/OD91/H11
-- 무릎(6010): 플렉시블 빔 커플링 (리지드 X)
+## Confirmed parts
+- Shaft: JLCMC BACA Ø6 S45C straight shaft **L58**, finish None (Hard Chrome X). Shaft end -11, top end 47
+- Bearings: 686ZZ ×2 (6×13×5), mount pocket Ø13.1×5
+- Shaft retention: FGDA-C2E1-B-D6-T6 collar (Ø12×6, M4×2) + PA6-CF shim 6.2×8×1. Flat + 243, push only slightly toward the bearing. Do not cut a C-ring groove yourself
+- Upper spacer: 6.2/8, 2.3 mm
+- Coupling: Ali 45# Ø32 flange, Ø16 hub H13, bore 8, M4 set ×2 + JLCMC AYHA sleeve d6 D8 **L12** (S45C black oxide). 1 slit (under one set screw), 1 Ø4 hole (other set screw)
+- Sun gear: 12T m1 bore 6, **mounted inverted** so the set screw is 6 mm above the flange (planet B10 meshes only on the upper 10~12 mm). M4×4 DIN916 cup point + flat + 641/603 (638 X, Ø2 pin X)
+- Magnet cap: bonded under the collar, magnet Ø6×2.5 pocket, shaft end to magnet bottom 2.15 mm (≥2), OD14, top Ø12.05×1 groove centers on the collar OD (applied in v7)
+- Steel ring: JLC order of 1 ($50 coupon), ID86/OD91/H11
+- Knee (6010): flexible beam coupling (rigid X)
 
-## 하우징 (미설계)
-- PA6-CF 두 통: 아래 통(마운트 고정, ID≥93) + 위 통(96T 링기어 일체, 61812-2RS)
-- 마운트 ↔ 하우징 M3 ×4 직접 체결 + 센터링 턱 (토크 경로)
-- PCB는 하우징 쪽 스탠드오프, 기준면은 마운트-하우징 접촉면, 엔코더 거리는 심으로 조절, 동심 0.3 mm 이내
-- 그리스: NLGI 2, 기어실 1/3, 칸막이 + 미로 실 0.3 mm, 이음새 O링/RTV, 기어실 벽 4겹 인필100%
+## Housing (not designed)
+- Two PA6-CF drums: lower drum (fastened to the mount, ID≥93) + upper drum (integrated 96T ring gear, 61812-2RS)
+- Mount ↔ housing M3 ×4 direct fastening + centering ledge (torque path)
+- PCB on housing-side standoffs; datum is the mount-housing contact face; encoder distance adjusted with shims; concentricity within 0.3 mm
+- Grease: NLGI 2, fill 1/3 of the gear chamber, partition + labyrinth seal 0.3 mm, joint O-ring/RTV, gear-chamber walls 4 loops infill 100%
 
-## 빠뜨리면 안 되는 것 체크리스트
-- [x] 스테이터 전선 콩모양 장공 (마운트 v7: R31.5, 폭4, 24°) — 하우징 바닥에도 같은 위치 필요
-- [ ] 스테이터 엔드턴이 마운트 플랜지(R35까지)와 간섭하는지 실물 확인
-- [x] 자석 캡 센터링 홈 CAD 반영
-- [x] MT6701 에어갭 0.5~2.0 (권장 1.0), SOP-8 보드 Ø72, M3 PCD40 45° ×4 → 기존 인서트에 황동 M3×20 스탠드오프 (갭 1.5~1.75) 또는 19+0.5 와셔 (1.0~1.25)
-- [ ] 셋스크류 렌치 접근 (캐리어 올리기 전)
-- [ ] Ø32 플랜지 ↔ 로터 뚜껑 맞는지 실물 확인
+## Checklist of items that must not be missed
+- [x] Stator-wire kidney slot (mount v7: R31.5, width 4, 24°) — same location also needed in the housing floor
+- [ ] Physical check whether stator end turns interfere with the mount flange (to R35)
+- [x] Magnet-cap centering groove applied in CAD
+- [x] MT6701 air gap 0.5~2.0 (recommended 1.0), SOP-8 board Ø72, M3 PCD40 45° ×4 → brass M3×20 standoffs on existing inserts (gap 1.5~1.75) or 19+0.5 washer (1.0~1.25)
+- [ ] Set-screw wrench access (before installing the carrier)
+- [ ] Physical check that Ø32 flange ↔ rotor lid fit
 
-## 직접 측정할 숫자
-- 스테이터 OD / 높이 (캘리퍼)
-- 행성 42T 치폭/외경, 링기어 모듈 m1 확인
-- 권선 선 굵기, 병렬 가닥 수
+## Numbers to measure directly
+- Stator OD / height (calipers)
+- 42T planet face width/OD, confirm ring-gear module m1
+- Winding wire diameter, number of parallel strands
 
-## 열 테스트
-- 팬 v1 없음. 모터 NTC 80°C + MOSFET 온도(열전대/IR) 같이 측정. 팬 필요 시 보드 커버 쪽만, 에어갭과 벽으로 분리
-- 하우징 통풍구: v1은 막힌 채로, 열 테스트 후 망/루버로 추가 (기어실·61812 주변 제외, 보드 칸 우선)
+## Thermal test
+- No fan in v1. Measure motor NTC 80°C together with MOSFET temperature (thermocouple/IR). If a fan is needed, only on the board-cover side, separated from the air gap and walls
+- Housing vents: closed in v1; add mesh/louvers after thermal testing (exclude gear chamber and 61812 area; board compartment first)
 
-## 2026-10-16 결정
-- 백아이언 링: JLCMC ADQC-C2E1-JN-D91-d86-T11-Vd (S45C 흑색, 경도 None, 안지름 H7), $7.50/1개, $3.59/10개. 장바구니만, 결제는 스테이터 실측 후 (d86 재확인).
-- 행성기어: JLCMC 평기어 m1 42T, B(치폭)=10, Round Hole, HRC40~45, A Type, P(보어)=16 (H7 있으면 선택). 첫 액추에이터 3+예비1 = 4개.
-- 행성 베어링: 688ZZ (8×16×5, SUJ2 P6, Double Side Dust Cover) 기어당 2개, 8~10개. 핀 Ø8 강철, 캐리어 상/하판 고정.
-- 캐리어 하판(2판 구조): 썬기어 허브·커플링보다 큰 관통홀, 축과 비접촉, 셋스크류(플랜지 위 6 mm) 높이 피하거나 Ø3 렌치홀. 썬기어 허브 외경 미확인.
-- 보드: J1(CAN)이 장공과 겹침 → 보드 90° 돌려 장착. J5/J6/J7(상선 패드) 위치는 장공 가까이. 부품 높이 STEP 대기.
+## 2026-10-16 decisions
+- Back-iron ring: JLCMC ADQC-C2E1-JN-D91-d86-T11-Vd (S45C black, hardness None, ID H7), $7.50/1, $3.59/10. Cart only; pay after stator measurement (reconfirm d86).
+- Planet gears: JLCMC spur m1 42T, B (face width)=10, Round Hole, HRC40~45, A Type, P (bore)=16 (choose H7 if available). First actuator 3+1 spare = 4.
+- Planet bearings: 688ZZ (8×16×5, SUJ2 P6, Double Side Dust Cover) 2 per gear, 8~10. Pins Ø8 steel, retained in carrier upper/lower plates.
+- Carrier lower plate (2-plate structure): through-hole larger than the sun-gear hub and coupling, no contact with the shaft, avoid the set-screw height (6 mm above the flange) or provide a Ø3 wrench hole. Sun-gear hub OD unconfirmed.
+- Board: J1 (CAN) overlaps the slot → mount the board rotated 90°. Place J5/J6/J7 (phase pads) near the slot. Waiting on STEP for part heights.
 
-## 2026-10-18 스테이터 실측
-- 외경 80.24, 내경 약 58, 코어 높이 10 mm. 코일 끝 하부 돌출량은 권선 전이라 없음, 권선 후 측정해 마운트 플랜지 간섭 확인.
-- 백아이언 링 d86 확정: 자석 2 mm 붙이면 자석 내면 Ø82, 에어갭 (82-80.24)/2 = 0.88 mm. 자석 높이 10, 링 T11이라 상하 0.5 mm씩 여유.
-- ~~6010 힙롤~~ **(2026-10-19 결정으로 폐기):** 힙 롤은 8110+1:9로 변경됨. 아래 2026-10-19 섹션 참조. 무릎 6010은 볼스크류 푸시로드라 제외 (무변경).
-- 무릎 가동범위: ALPHA v1 20~150° (Spot 공식 14~160°, dev.bostondynamics.com About Spot 기준, 안쪽 여유).
+## 2026-10-18 stator measurement
+- OD 80.24, ID about 58, core height 10 mm. Coil-end lower protrusion is absent before winding; measure after winding and check interference with the mount flange.
+- Back-iron ring d86 confirmed: with 2 mm magnets the magnet inner face is Ø82, air gap (82-80.24)/2 = 0.88 mm. Magnet height 10, ring T11, so 0.5 mm clearance top and bottom.
+- ~~6010 hip roll~~ **(discarded by the 2026-10-19 decision):** hip roll was changed to 8110+1:9. See the 2026-10-19 section below. Knee 6010 is a ball-screw pushrod and is excluded (unchanged).
+- Knee range of motion: ALPHA v1 20~150° (Spot official 14~160°, based on dev.bostondynamics.com About Spot, inner margin).
 
-## 2026-10-19 결정 — 힙 롤도 8110
-- 힙 피치 x4 + 힙 롤 x4 = **8110 x8** (힙 롤: 6010+1:9 → **8110+1단 유성 1:9**). 힙 피치와 8110 액추에이터/유성 부품 공용이 원칙.
-- 스테이터/권선 수량 기준: **8110 x8 + 6010 x4** (6010은 무릎 전용).
-- 무릎: **6010 + 벨트 1:1 + 1210 볼스크류 푸시로드 x4**, 무변경.
-- [ ] **미확정:** 구 6010 힙 롤 대비 질량·전류·비용 증가분은 첫 8110 권선 + KV/열 테스트 전까지 숫자로 단정하지 않는다. 테스트용을 넘어선 최종 주문 수량은 그 테스트 후 확정.
-- 형태 맥락 (같은 날): 서양 드래곤 팔 형태 (긴 앞팔 = 다리 겸 가벼운 조작, 짧은 뒷다리, 등 날개 스파 탈부착, 짧은 rear-up 도달만).
+## 2026-10-19 decision — hip roll also 8110
+- Hip pitch x4 + hip roll x4 = **8110 x8** (hip roll: 6010+1:9 → **8110+single-stage planetary 1:9**). Sharing the 8110 actuator/planetary parts with hip pitch is the rule.
+- Stator/winding quantity basis: **8110 x8 + 6010 x4** (6010 is knee-only).
+- Knee: **6010 + belt 1:1 + 1210 ball-screw pushrod x4**, unchanged.
+- [ ] **Unconfirmed:** do not state mass, current, or cost increases versus the old 6010 hip roll as numbers until the first 8110 winding + KV/thermal tests. Final order quantity beyond test units is confirmed after those tests.
+- Form context (same day): western dragon arm form (long front arms = legs and light manipulation, short hind legs, detachable dorsal wing spars, only short rear-up reach).
 
-## 2026-10-19 주문 준비 (주문 실행 아님 — 결제 전 확인용)
-- **행성기어 치폭 결정: B=10 확정 유지.** 근거: ① 본 체크리스트 2026-10-16 행성기어 항목과 ALPHA_CONFIRMED_2026-10-07 품번 `CCLD-C2E1-CF-1.0-42-B10-A-P16`이 모두 B10으로 일치. ② 썬기어는 길이 18 mm (sun12t.py 압출 18, v7 스택 상단 구간)이나 실제 물림은 셋스크류(플랜지 위 6 mm)를 피한 위쪽 10~12 mm 구간뿐이라(본 체크리스트 썬기어 항목), B12로 늘려도 닿는 구간이 늘지 않음. ③ 행성 1개당 688ZZ(5 mm) 2개 = 10 mm 스택이 B10 기어 폭과 면일치(flush) — B12면 베어링이 1 mm씩 묻히거나 스페이서/캐리어 판 간격 변경이 필요. ④ ALPHA_SPEC_2026-09-25의 "잇폭 16 mm"와 선반 견적(2026-10-12, superseded)의 "썬 치면 약 15 mm"는 행성 치폭이 아니라 썬/링 쪽 전체 폭·여유 기록이며, 스펙 스스로도 "잇폭/플래닛 확정"을 다음 항목으로 남겼음 → 행성 B값의 근거로 쓰지 않는다. **결론: JLCMC 평기어 m1 42T B10 A타입 보어16, 첫 액추에이터 3+예비1 = 4개. B12 주문 금지.**
-- [ ] **황동 인서트 (미확정 — 이번 주문 전 결정 필요):** 필요한 곳은 ① 로터 뚜껑 썬-플랜지 M3 볼트 3~4개 (ALPHA_CONFIRMED_2026-10-08: 볼트원 Ø20 이상, 황동 인서트, 센터링 보스; 구 CAD rotor_v0는 PCD26 구멍 Ø4×깊이7), ② 마운트 아랫면 PCB/엔코더용 기존 M3 인서트 PCD40 45°×4 (황동 M3×20 스탠드오프 체결처). 마운트↔하우징 M3×4는 기록상 "직접 체결"이라 인서트 사용 여부는 별도 결정. **어떤 기록도 인서트 외경/길이/출력 구멍 지름(heat-set 사양)을 확정하지 않았다.** 결정할 것: 인서트 외경·길이와 PA6-CF 출력 구멍 지름. 제안(미검증, 테스트 쿠폰으로 확인 후 동결): M3 heat-set, 길이 약 5 mm급, 외경 약 Ø4.5~4.7 mm급, 출력 구멍 Ø4.2 mm 쿠폰부터 — 기존 Ø4 구멍 기록과 정합성만 본 값이며 구매 확정값 아님. 수량 산정(첫 액추에이터): 로터 뚜껑 4 + 마운트 PCB 4 = 8개 설치, 테스트/재작업·분실 예비 포함 20개 팩 1개면 충분 (8 설치 + 4 쿠폰/실패 + 8 예비).
-- 상세 통합 구매 목록: `order_prep_2026-10-19.md` 참조. 이 절은 주문 실행이 아니라 결제 전 확인용이다.
+## 2026-10-19 order prep (not an order — for checking before payment)
+- **Planet face-width decision: keep B=10 confirmed.** Basis: ① this checklist 2026-10-16 planet item and ALPHA_CONFIRMED_2026-10-07 part number `CCLD-C2E1-CF-1.0-42-B10-A-P16` both agree on B10. ② The sun gear is 18 mm long (sun12t.py extrusion 18, v7 stack upper zone) but actual mesh is only the upper 10~12 mm that avoids the set screw (6 mm above the flange) (this checklist sun-gear item), so increasing to B12 does not increase the engaged zone. ③ Two 688ZZ (5 mm) per planet = 10 mm stack matches B10 gear width flush — with B12 the bearings would be buried 1 mm each or spacer/carrier-plate spacing would need to change. ④ ALPHA_SPEC_2026-09-25 "tooth width 16 mm" and the lathe quote (2026-10-12, superseded) "sun tooth face about 15 mm" are full-width/allowance records on the sun/ring side, not planet face width, and the spec itself left "confirm tooth width/planets" as a next item → do not use them as the basis for planet B. **Conclusion: JLCMC spur m1 42T B10 A type bore 16, first actuator 3+1 spare = 4. Do not order B12.**
+- [ ] **Brass inserts (unconfirmed — decide before this order):** needed at ① rotor-lid sun-flange M3 bolts 3~4 (ALPHA_CONFIRMED_2026-10-08: bolt circle Ø20 or more, brass inserts, centering boss; old CAD rotor_v0 PCD26 hole Ø4×depth 7), ② existing M3 inserts on the underside of the mount for PCB/encoder PCD40 45°×4 (fastening point for brass M3×20 standoffs). Mount↔housing M3×4 is recorded as "direct fastening", so insert use is a separate decision. **No record confirms insert OD/length/printed hole diameter (heat-set spec).** To decide: insert OD and length, and PA6-CF printed hole diameter. Proposal (unverified, freeze after coupon test): M3 heat-set, length about 5 mm class, OD about Ø4.5~4.7 mm class, printed hole Ø4.2 mm coupon first — values chosen only for consistency with the existing Ø4 hole record, not a purchase-confirmed value. Quantity (first actuator): rotor lid 4 + mount PCB 4 = 8 installed; one 20-piece pack is enough including test/rework/loss spare (8 installed + 4 coupon/failure + 8 spare).
+- Detailed combined purchase list: see `order_prep_2026-10-19.md`. This section is not an order; it is for checking before payment.
 
-## 2026-10-20 결정
-- 힙 피치: 8110 1:9 유성 뒤에 벨트 감속 1단 추가 (비율은 KV/토크 테스트 후 결정). 이유: v2 집중 힙 배치에서 앞힙-앞발 수평 거리 ~230mm(임시) -> v1 대비 토크 7~8배.
-- 힙 롤: 볼스크류 가능 (범위 작음). 무릎: 볼스크류 유지.
-- 구 56%-Spot 치수 폐기, dragon_blockout_v2 기준 재설계 중.
-- 2026-10-20 추가: 앞다리는 어깨(몸통 앞)에 날개 뿌리처럼 별도 장착, 뒷힙과 완전 분리. 뒷허벅지 장착/동축 관통 프레임안은 힙 롤 때문에 폐기. v2 집중 힙 배치 대신 어깨-엉덩이 분리 배치로 다음 블록아웃 진행.
-- 2026-10-20 감속 확정: 힙 피치 1:9, 힙 롤 1:9, 무릎 볼스크류 제거 -> 1:9 유성 + 벨트 2:1 = 1:18. 앞서 기록한 힙 피치 벨트 추가/힙 롤 볼스크류 안은 이것으로 대체. 열린 문제: 무릎 모터(6010)용 1:9 유성 설계/부품 없음; 힙 피치 1:9 단독은 앞팔 토크 여유 KV 테스트로 확인.
-- 2026-10-20 옵션: 뒷다리 두 발 뒤뚱 걷기 모드 = 꼬리 바닥 지지 삼각형(꼬리 뿌리 버팀 모터/잠금 필요). 뒷무릎 볼스크류 재전환은 KV 테스트에서 일어서기 토크 부족 시 결정. 뒷발: 모터 없는 수동 발(넓은 바닥, 스프링/고무 복원 발목) 예정.
+## 2026-10-20 decisions
+- Hip pitch: add one belt reduction stage after the 8110 1:9 planetary (ratio to be decided after KV/torque tests). Reason: in the v2 concentrated hip layout the front-hip to front-foot horizontal distance is ~230 mm (temporary) -> 7~8× torque versus v1.
+- Hip roll: ball screw possible (small range). Knee: keep ball screw.
+- Old 56%-Spot dimensions discarded; redesign in progress based on dragon_blockout_v2.
+- 2026-10-20 addition: front legs mount separately at the shoulders (front of the body) like wing roots, fully separate from the rear hips. Rear-thigh mount / coaxial through-frame plans were discarded because of hip roll. Next blockout proceeds with a shoulder-hip separated layout instead of the v2 concentrated hip layout.
+- 2026-10-20 reduction confirmed: hip pitch 1:9, hip roll 1:9, knee ball screw removed -> 1:9 planetary + belt 2:1 = 1:18. The earlier hip-pitch belt addition / hip-roll ball-screw plans are replaced by this. Open issue: no 1:9 planetary design/parts for the knee motor (6010); hip pitch 1:9 alone needs a KV test to confirm front-arm torque margin.
+- 2026-10-20 option: rear-leg two-foot waddle mode = tail-on-ground support triangle (needs a tail-root brace motor/lock). Switching the rear knee back to a ball screw is decided if KV tests show insufficient stand-up torque. Rear feet: planned as unpowered passive feet (wide sole, spring/rubber restoring ankle).
 
-## 2026-10-31 ALPHA = Cerberus형 6족으로 전환
-- 다리 6 × 관절 3 = 8110 18개 + FOC(fill23 복제) 18장. 다리 한 짝 검증 계획은 그대로
-- 머리 팔 4개는 서보 (정밀 2, 리프트 2), 바닥 집게는 보류. 무기 없음
-- 몸통: 다리 자리 6개, 처음엔 4개로 보행 → 가운데 2개 추가. 배터리 아래 뒤 슬롯, 윗면 냉각
-- 종아리: 길이 고정 + 모터 없는 푸시로드 쉘(겉만 늘어남) + 발끝 스프링. 전동 신축은 보행 완료 후 실험
-- 액추에이터는 다리 뿌리에 모으고 무릎은 벨트/링크
-- KV 60~70 목표, 엉덩이 1:9, 무릎 1:12 (1:18 풀리 자리 유지)
-- 보드 전류: "12A"는 검증된 스펙 아님. 1oz 첫 보드 ≤5A, 2oz에서 RT1 보며 단계 측정 (추정 연속 7~8A, 방열 시 10~15A, 피크 ~20A)
-- 방열: Bottom면 FET 3자리(반경 7mm 이내)에 알루미늄 1.5~2mm 받침 + 절연 실리콘 패드, 0603 부품 회피, 나사 압착. 1차는 판만 + RT1 측정, 부족하면 몸통 팬 1개 + 공기통로. 팬 전원은 FOC 보드 말고 분배 보드
-- 전기: CAN 좌/우 2줄, 몸통 메인보드, 분배 보드(다리별 퓨즈, 6V 서보, 5V), 36V 비상정지
-- [x] 6족 전체 무게 추정 → 무릎 토크 재계산 (2026-11-07: HEXAPOD_MASS_2026-11-07.md + canvas 「ALPHA 무게 예산 · 무릎 토크 계산기」. all-up ≈14–20 kg, 구 6.5–7.5 kg 목표 폐기. 남은 15축 대량 구매는 1축 실측·2oz 전류 측정 후)
-- [ ] 2oz 보드 연속/피크 전류 실측
-- [ ] 첫 8110 KV 측정 (58~72 범위 확인)
+## 2026-10-31 ALPHA switched to a Cerberus-type hexapod
+- 6 legs × 3 joints = 18 × 8110 + 18 FOC boards (fill23 copies). The one-leg verification plan stays
+- 4 head arms are servos (2 precision, 2 lift); floor gripper on hold. No weapons
+- Body: 6 leg stations, walk first with 4 then add the middle 2. Battery in a lower rear slot, cooling on the top face
+- Shank: fixed length + unpowered pushrod shell (outer only extends) + toe spring. Powered extension is an experiment after walking is complete
+- Actuators clustered at the leg roots; knee is belt/link
+- KV 60~70 target, hip 1:9, knee 1:12 (keep 1:18 pulley space)
+- Board current: "12A" is not a verified spec. First 1 oz board ≤5 A; on 2 oz, step-measure while watching RT1 (estimated continuous 7~8 A, 10~15 A with cooling, peak ~20 A)
+- Cooling: aluminum 1.5~2 mm backing + insulating silicone pad on the 3 Bottom-side FET locations (within radius 7 mm), avoid 0603 parts, screw clamp. First pass is plate only + RT1 measurement; if insufficient, one body fan + air path. Fan power from a distribution board, not the FOC board
+- Electrical: CAN left/right 2 lines, body main board, distribution board (fuse per leg, 6 V servos, 5 V), 36 V e-stop
+- [x] Estimate full hexapod weight → recalculate knee torque (2026-11-07: HEXAPOD_MASS_2026-11-07.md + canvas 「ALPHA mass budget · knee torque calculator」. all-up ≈14–20 kg, old 6.5–7.5 kg target discarded. Bulk purchase of the remaining 15 axes after 1-axis measurement and 2 oz current measurement)
+- [ ] Measure 2 oz board continuous/peak current
+- [ ] Measure first 8110 KV (confirm 58~72 range)
 
-## 2026-11-20~24 ALPHA = 캘리번형 휴머노이드로 전환 (위 6족 계획 대체)
-- 2026-11-20: Cerberus 6족 -> 건담 캘리번 스타일 휴머노이드. 무기 없음. 고관절/무릎 = 자작 8110 QDD + FOC, 팔/머리 = 기성 서보.
-- 2026-11-24 (추천안, 공식 확정 아님): 1차 키 0.9~1 m, 무게 상한 12~15 kg. 장기 ~1.5 m는 1 m 실측 후 단계적.
-- 2026-11-24 아이디어: 부하 큰 관절(무릎, 고관절 피치)만 10100급(Ø100) 스테이터, KV 60 고정, 스택 높이 키워 발열 감소. 1 m 단계 권장 스택 15~25 mm, 40~50 mm 스택은 1.5 m 단계에서 검토. 같은 KV 유지하려면 스택 높이만큼 턴 수 감소 필요. 미검증.
-- 순서: (1) 무릎 액추에이터 1개 토크/발열 테스트 (2) 다리 한쪽 (3) 두 다리 자립 (4) 상체/팔 (5) 쉘.
-- 일정: 기말 12/7부터, 스펙 확정과 무릎 테스트는 기말 끝난 뒤.
-- [ ] 키/무게/관절 수 확정 -> 무릎 토크 계산 -> 8110/10100 수량과 스택 높이·턴 수 역산
-- [ ] Blueprint 제출물 결정 (의견: FOC v14 단독, 확인 필요)
-- 위 6족 섹션의 18축/무게 예산은 폐기 기록으로만 유지.
+## 2026-11-20~24 ALPHA switched to a Caliburn-type humanoid (replaces the hexapod plan above)
+- 2026-11-20: Cerberus hexapod -> Gundam Caliburn-style humanoid. No weapons. Hip/knee = custom 8110 QDD + FOC, arms/head = off-the-shelf servos.
+- 2026-11-24 (recommended plan, not officially confirmed): first height 0.9~1 m, mass cap 12~15 kg. Long-term ~1.5 m stepwise after 1 m measurements.
+- 2026-11-24 idea: only high-load joints (knee, hip pitch) use a 10100-class (Ø100) stator, KV 60 fixed, increase stack height to reduce heating. Recommended stack 15~25 mm at the 1 m stage; 40~50 mm stack considered at the 1.5 m stage. Turns must decrease with stack height to keep the same KV. Unverified.
+- Order: (1) torque/thermal test of 1 knee actuator (2) one leg (3) two-leg standing (4) upper body/arms (5) shell.
+- Schedule: finals from 12/7; spec freeze and knee tests after finals.
+- [ ] Confirm height/mass/joint count -> knee torque calculation -> back-calculate 8110/10100 quantity and stack height/turns
+- [ ] Decide Blueprint submission (opinion: FOC v14 alone, confirmation needed)
+- The 18-axis/mass budget in the hexapod section above is kept only as a discarded record.
 
-## 2026-11-26 X-EX01 휴머노이드 (위 11-24 1 m/12~15 kg 안 대체)
-- 이름 ALPHA -> X-EX01. 목표 키 약 1.7 m, 무게 40 kg 이하, 무기 없음. 버스 48V 13S (셀/용량/BMS 미정).
-- 보드: v15b 48V (키드 커넥터, 역극성 보호 없음, 브레이크 초퍼 미실장). v16 목표 40A RMS 연속 / 60A 피크 설계 중. FET 뒷면 동박 = VBUS/위상 노드 -> 절연 갭패드 필수, 방열판 나사/스탠드오프 주변 동박 없는 구역 (STEP과 함께 위치 표시 예정).
-- 초기 추정 (Winter 인체 비율, CAD 후 교체): 다리 한쪽 6자유도 (고관절 yaw/roll/pitch, 무릎 pitch, 발목 pitch/roll, 발목 모터 2개는 정강이 위 + 링크). 허벅지/정강이 각 0.42 m, 발목-발바닥 0.07 m, 발 0.22x0.10 m, 고관절 간격 0.20 m. 질량: 몸통+배터리+전장 17, 팔 6, 머리 1, 다리 한쪽 8 kg.
-- 토크 추정 (계산값, 실측 전): 10050 KV60 1:9 효율 0.9, Kt 약 0.138 Nm/A -> 연속(40A) 약 63 Nm, 피크(60A) 약 67 Nm, 무부하 약 33.5 rad/s. 깊은 스쿼트/한 발 서기엔 부족.
-- 결정: 감속비 대신 KV30으로 (1:9 유지, 역구동성 유지). 추정 연속 약 126 Nm / 피크 약 134 Nm, 부하 속도 약 12.5 rad/s. 같은 토크에서 구리 발열은 이론상 동일 -> 연속 토크는 모터 발열 실측으로 결정, 슬롯 필 확인 필요.
-- 결정: 무릎 = Figure 03식 리니어 액추에이터. 토크는 스크루 리드 x 레버암 (각도별 곡선 계산 중). 역구동 위해 리드 큰 볼스크류/롤러스크류, 사다리꼴 리드스크류 금지.
-- 기말(12/7) 후 LIPM/ZMP 이족 시뮬. 필요 입력: 무릎 레버암 곡선, 리니어 액추에이터 최대 힘(연속/피크), 스트로크, 최고 속도, 목표 보행 속도.
-- [ ] 무릎 볼스크류 리드/레버암 확정
-- [ ] KV30 권선 1개 -> Kt, 포화 전류, 발열 실측 (기말 후)
-- [ ] 목표 보행 속도 확정 (초기 1~3 km/h 권장)
+## 2026-11-26 X-EX01 humanoid (replaces the 11-24 1 m / 12~15 kg plan above)
+- Name ALPHA -> X-EX01. Target height about 1.7 m, mass 40 kg or less, no weapons. Bus 48 V 13S (cells/capacity/BMS undecided).
+- Board: v15b 48 V (keyed connector, no reverse-polarity protection, brake chopper not populated). v16 target 40 A RMS continuous / 60 A peak in design. FET bottom copper = VBUS/phase nodes -> insulating gap pad required; copper-free zones around heatsink screws/standoffs (locations to be marked with STEP).
+- Initial estimates (human body proportions, replace after CAD): one leg 6 DOF (hip yaw/roll/pitch, knee pitch, ankle pitch/roll; 2 ankle motors on the shin + links). Thigh/shin 0.42 m each, ankle-to-sole 0.07 m, foot 0.22x0.10 m, hip spacing 0.20 m. Mass: torso+battery+electronics 17, arms 6, head 1, one leg 8 kg.
+- Torque estimate (calculated, before measurement): 10050 KV60 1:9 efficiency 0.9, Kt about 0.138 Nm/A -> continuous (40 A) about 63 Nm, peak (60 A) about 67 Nm, no-load about 33.5 rad/s. Insufficient for a deep squat / one-foot stand.
+- Decision: change KV to 30 instead of the reduction ratio (keep 1:9, keep backdrivability). Estimated continuous about 126 Nm / peak about 134 Nm, loaded speed about 12.5 rad/s. Copper heating at the same torque is theoretically the same -> continuous torque is decided by measured motor heating; slot fill needs checking.
+- Decision: knee = Figure 03-style linear actuator. Torque is screw lead × lever arm (angle curve being calculated). For backdriving, use a large-lead ball screw/roller screw; trapezoidal lead screws forbidden.
+- After finals (12/7), LIPM/ZMP biped simulation. Required inputs: knee lever-arm curve, linear-actuator max force (continuous/peak), stroke, max speed, target walking speed.
+- [ ] Confirm knee ball-screw lead / lever arm
+- [ ] Wind 1 × KV30 -> measure Kt, saturation current, heating (after finals)
+- [ ] Confirm target walking speed (initial 1~3 km/h recommended)

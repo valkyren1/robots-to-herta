@@ -1,0 +1,63 @@
+foc_v16 rev2b mincut — estimated current (IPC-2221 ΔT 20 K, 2 oz on all layers). Unit A.
+Script: mincut_src.py = modified rev2 mincut.py. Source pads are injected only on layers that actually have copper (J5–J11 = F.Cu-only SMD).
+Sinks (destination pads) keep F.Cu/B.Cu injection as on rev2. est_A = geometric mean of 4-connected/8-connected.
+
+Path                       rev2 recorded   rev2 reproduced   rev2 corrected   rev2b   rev2b 4c/8c
+VBUS J5->Q1                 57.0      57.0      57.0    57.0     56.0/58.1
+VBUS J5->Q3                 57.0      57.0      57.0    57.0     56.0/58.1
+VBUS J5->Q5                 57.0      57.0      57.0    57.0     56.0/58.1
+GND J6->RS1                 91.2      91.2      88.2    88.2     89.0/87.4
+GND J6->RS2                120.9     120.9      87.2    87.2     87.1/87.4
+GND J6->Q6                  59.5      59.5      59.5    59.5     58.3/60.8
+SH_A RS1->Q2               187.1     187.1     126.2   126.2   125.9/126.5
+SH_B RS2->Q4               187.9     187.9     119.7   119.7   119.5/120.0
+PH_A J7->Q1                 46.4      46.4      18.2    53.0     52.4/53.6
+PH_A J7->Q2                 46.4      46.4      18.2    53.0     52.4/53.6
+PH_B J8->Q3                131.2     131.2      95.2    95.2     94.5/96.0
+PH_B J8->Q4                146.0     146.0      96.8    96.8     94.7/99.0
+PH_C J9->Q5                131.1     131.1      95.1    95.1     94.5/95.8
+PH_C J9->Q6                146.0     146.0      96.8    96.8     94.7/99.0
+BRK_SW J11->Q9              44.6      44.6      39.2    39.2     38.9/39.6
+GND J6->Q9 src              88.1      88.1      88.2    88.2     89.0/87.4
+VBUS J5->J10                89.5      89.5      85.2    85.2     83.7/86.8
+BRK_SW J11->D4              45.0      45.0      39.6    39.6     39.6/39.6
+
+Note: if both source and sink are limited to actual pad layers (more conservative), the rev2 corrected values are:
+  VBUS J5->Q1              57.0
+  VBUS J5->Q3              57.0
+  VBUS J5->Q5              57.0
+  GND J6->RS1              58.2
+  GND J6->RS2              58.9
+  GND J6->Q6               29.0
+  SH_A RS1->Q2            119.0
+  SH_B RS2->Q4            119.7
+  PH_A J7->Q1              18.2
+  PH_A J7->Q2              18.2
+  PH_B J8->Q3              65.1
+  PH_B J8->Q4              96.8
+  PH_C J9->Q5              65.0
+  PH_C J9->Q6              96.8
+  BRK_SW J11->Q9           39.2
+  GND J6->Q9 src           42.5
+  VBUS J5->J10             69.3
+  BRK_SW J11->D4           39.6
+
+=== rev2b detail (mincut_src.py output) ===
+VBUS J5->Q1 {'F.Cu': [1.95, 4.95], 'F.Cu_at': (44.4, 18.4), 'In2.Cu': [12.45, 14.25], 'In2.Cu_at': (45.4, 17.3), 'B.Cu': [5.55, 6.75], 'B.Cu_at': (42.9, 20.3), 'vias_in_cut': [10, 1], 'est_A': 57.0, 'est_A_4conn': 56.0, 'est_A_8conn': 58.1}
+VBUS J5->Q3 {'F.Cu': [1.95, 4.95], 'F.Cu_at': (44.4, 18.4), 'In2.Cu': [12.45, 14.25], 'In2.Cu_at': (45.4, 17.3), 'B.Cu': [5.55, 6.75], 'B.Cu_at': (42.9, 20.3), 'vias_in_cut': [10, 1], 'est_A': 57.0, 'est_A_4conn': 56.0, 'est_A_8conn': 58.1}
+VBUS J5->Q5 {'F.Cu': [1.95, 4.95], 'F.Cu_at': (44.4, 18.4), 'In2.Cu': [12.45, 14.25], 'In2.Cu_at': (45.4, 17.3), 'B.Cu': [5.55, 6.75], 'B.Cu_at': (42.9, 20.3), 'vias_in_cut': [10, 1], 'est_A': 57.0, 'est_A_4conn': 56.0, 'est_A_8conn': 58.1}
+GND J6->RS1 {'F.Cu': [8.55, 12.45], 'F.Cu_at': (79.5, 65.2), 'vias_in_cut': [53, 45], 'est_A': 88.2, 'est_A_4conn': 89.0, 'est_A_8conn': 87.4}
+GND J6->RS2 {'F.Cu': [11.7, 12.45], 'F.Cu_at': (80.1, 63.8), 'vias_in_cut': [46, 45], 'est_A': 87.2, 'est_A_4conn': 87.1, 'est_A_8conn': 87.4}
+GND J6->Q6 {'F.Cu': [9.0, 10.35], 'F.Cu_at': (92.9, 60.9), 'B.Cu': [10.5, 11.55], 'B.Cu_at': (93.6, 55.2), 'vias_in_cut': [2, 0], 'est_A': 59.5, 'est_A_4conn': 58.3, 'est_A_8conn': 60.8}
+SH_A RS1->Q2 {'F.Cu': [71.7, 72.15], 'F.Cu_at': (56.6, 52.8), 'B.Cu': [1.5, 1.5], 'B.Cu_at': (56.0, 54.5), 'vias_in_cut': [0, 0], 'est_A': 126.2, 'est_A_4conn': 125.9, 'est_A_8conn': 126.5}
+SH_B RS2->Q4 {'F.Cu': [72.3, 72.75], 'F.Cu_at': (75.1, 52.8), 'vias_in_cut': [0, 0], 'est_A': 119.7, 'est_A_4conn': 119.5, 'est_A_8conn': 120.0}
+PH_A J7->Q1 {'F.Cu': [0.75, 1.05], 'F.Cu_at': (62.0, 48.3), 'vias_in_cut': [40, 40], 'est_A': 53.0, 'est_A_4conn': 52.4, 'est_A_8conn': 53.6}
+PH_A J7->Q2 {'F.Cu': [0.75, 1.05], 'F.Cu_at': (62.0, 48.3), 'vias_in_cut': [40, 40], 'est_A': 53.0, 'est_A_4conn': 52.4, 'est_A_8conn': 53.6}
+PH_B J8->Q3 {'F.Cu': [31.05, 31.65], 'F.Cu_at': (74.6, 33.3), 'B.Cu': [10.05, 10.95], 'B.Cu_at': (75.0, 34.0), 'vias_in_cut': [1, 0], 'est_A': 95.2, 'est_A_4conn': 94.5, 'est_A_8conn': 96.0}
+PH_B J8->Q4 {'F.Cu': [31.8, 31.5], 'F.Cu_at': (74.6, 38.2), 'vias_in_cut': [24, 28], 'est_A': 96.8, 'est_A_4conn': 94.7, 'est_A_8conn': 99.0}
+PH_C J9->Q5 {'F.Cu': [31.05, 31.5], 'F.Cu_at': (93.1, 33.3), 'B.Cu': [10.05, 10.95], 'B.Cu_at': (93.4, 34.0), 'vias_in_cut': [1, 0], 'est_A': 95.1, 'est_A_4conn': 94.5, 'est_A_8conn': 95.8}
+PH_C J9->Q6 {'F.Cu': [31.8, 31.5], 'F.Cu_at': (93.0, 38.2), 'vias_in_cut': [24, 28], 'est_A': 96.8, 'est_A_4conn': 94.7, 'est_A_8conn': 99.0}
+BRK_SW J11->Q9 {'F.Cu': [6.0, 6.3], 'F.Cu_at': (24.3, 22.3), 'vias_in_cut': [16, 16], 'est_A': 39.2, 'est_A_4conn': 38.9, 'est_A_8conn': 39.6}
+GND J6->Q9 src {'F.Cu': [8.55, 12.45], 'F.Cu_at': (79.5, 65.2), 'vias_in_cut': [53, 45], 'est_A': 88.2, 'est_A_4conn': 89.0, 'est_A_8conn': 87.4}
+VBUS J5->J10 {'F.Cu': [16.05, 16.5], 'F.Cu_at': (32.1, 20.8), 'B.Cu': [4.05, 4.95], 'B.Cu_at': (34.2, 22.0), 'vias_in_cut': [24, 24], 'est_A': 85.2, 'est_A_4conn': 83.7, 'est_A_8conn': 86.8}
+BRK_SW J11->D4 {'F.Cu': [6.3, 6.3], 'F.Cu_at': (24.5, 27.6), 'vias_in_cut': [16, 16], 'est_A': 39.6, 'est_A_4conn': 39.6, 'est_A_8conn': 39.6}

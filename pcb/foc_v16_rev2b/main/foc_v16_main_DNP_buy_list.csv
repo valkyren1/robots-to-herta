@@ -1,0 +1,7 @@
+Designator,Value,Footprint,LCSC Part #,Qty,Note
+Q9,IPT015N10N5,Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1_ThermalVias,C108964,1,brake chopper low-side FET 100V 1.5mohm (DNP)
+D4,SS510C,Diode_SMD:D_SMC,C19229,1,brake resistor freewheel Schottky 100V 5A (DNP)
+U9,UCC27517DBVR,Package_TO_SOT_SMD:SOT-23-5,C99395,1,brake gate driver (DNP)
+R23,3.3R,Resistor_SMD:R_0603_1608Metric,C22979,1,brake gate resistor (DNP)
+"R24,R25",10k,Resistor_SMD:R_0603_1608Metric,C25804,2,brake gate pulldown (DNP)
+C31,1uF 50V,Capacitor_SMD:C_0603_1608Metric,C90540,1,U9 VDD decoupling (DNP)

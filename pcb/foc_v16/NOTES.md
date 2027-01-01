@@ -1,120 +1,120 @@
-# X-EX01 v16_hc — 메인 보드 + MT6701 엔코더 보드 (2026-11-26 KST)
+# X-EX01 v16_hc — main board + MT6701 encoder board (2026-11-26 KST)
 
-- 패키지: `main/` (메인), `enc/` (엔코더)
-- 각 폴더 내용: KiCad pcb/pro/sch, gerber zip, JLC BOM/CPL, DNP 목록, STEP, 회로도 PDF, 3D 렌더, DRC 리포트, parts 파일
-- 이 문서의 전류, 손실, 온도, 비용 숫자는 모두 **추정치**야.
+- Package: `main/` (main), `enc/` (encoder)
+- Contents of each folder: KiCad pcb/pro/sch, gerber zip, JLC BOM/CPL, DNP list, STEP, schematic PDF, 3D renders, DRC report, parts files
+- All current, loss, temperature, and cost numbers in this document are **estimates**.
 
-## 1. 보드 요약
-| | 메인 (Option A 파워부) | 엔코더 |
+## 1. Board summary
+| | Main (Option A power stage) | Encoder |
 |---|---|---|
-| 크기 | 100×70 mm, 4층, 전 층 2 oz | Ø30 mm, 2층 1 oz |
-| 주요 부품 | CH32V203C8T6, EG3112×3, IPT015N10N5×6 (TOLL), 1 mΩ 3920 션트×2, SMCJ58A, CAN SN65HVD230, 74HC4051+NTC, 12 V/3.3 V 레일, SWD | MT6701 (SSI), SP3490×2, HT7533-1, PSM712×3, GH 8핀 |
-| 대전류 패드 | VBUS/GND 10 AWG, 상 12 AWG, 브레이크 저항 12 AWG | – |
-| DRC (kicad-cli, 패키지 보드) | 위반 0, 미연결 0, 넷리스트 불일치 0 | 위반 0, 미연결 0 |
-| JLC 파일 | BOM 39줄, CPL 112개, DNP 7개 | BOM 10줄, CPL 17개 |
+| Size | 100×70 mm, 4 layers, 2 oz on all layers | Ø30 mm, 2 layers 1 oz |
+| Key parts | CH32V203C8T6, EG3112×3, IPT015N10N5×6 (TOLL), 1 mΩ 3920 shunt×2, SMCJ58A, CAN SN65HVD230, 74HC4051+NTC, 12 V/3.3 V rails, SWD | MT6701 (SSI), SP3490×2, HT7533-1, PSM712×3, GH 8-pin |
+| High-current pads | VBUS/GND 10 AWG, phase 12 AWG, brake resistor 12 AWG | – |
+| DRC (kicad-cli, packaged boards) | 0 violations, 0 unconnected, 0 netlist mismatches | 0 violations, 0 unconnected |
+| JLC files | BOM 39 lines, CPL 112, DNP 7 | BOM 10 lines, CPL 17 |
 
-### 1.1 라우팅 변경점
-- **MCU 핀 스왑 1건:** BRK_IN을 U1.25 (PB12)에서 **U1.42 (PB6 = TIM4_CH1)**로 옮겼어. U1.25는 미사용이야.
-  - 쓰는 곳은 DNP 초퍼 드라이버 U9 입력이고, TIM1_BKIN 용도가 아니라서 아무 GPIO/PWM 핀이나 돼.
-- **Y1 (8 MHz)** 180° 회전 (OSC_IN 패드가 pin5 쪽).
-  - OSC_OUT은 크리스털 패드 사이를 0.15 mm 선폭으로 통과해.
-  - 이 넷 하나에만 `foc_v16_main.kicad_dru` 규칙 적용: 선폭 ≥0.12, 간격 ≥0.15 (JLC 4층 공정 안).
-- **C30** 270° 회전 (OPA_B_P / ISN_B 필터 캡).
+### 1.1 Routing changes
+- **MCU pin swap, 1 item:** BRK_IN was moved from U1.25 (PB12) to **U1.42 (PB6 = TIM4_CH1)**. U1.25 is unused.
+  - The consumer is the DNP chopper driver U9 input. It is not used as TIM1_BKIN, so any GPIO/PWM pin is acceptable.
+- **Y1 (8 MHz)** rotated 180° (OSC_IN pad toward pin 5).
+  - OSC_OUT passes between the crystal pads at 0.15 mm trace width.
+  - This net alone uses the `foc_v16_main.kicad_dru` rule: width ≥0.12, clearance ≥0.15 (within the JLC 4-layer process).
+- **C30** rotated 270° (OPA_B_P / ISN_B filter cap).
 
-### 1.2 mincut (배선 완료 보드 m13, IPC-2221 ΔT20 K, 전 층 2 oz, PTH 홀은 비아로 계산) — `work/main/m13_mincut.json`
-| 경로 | 추정 A | | 경로 | 추정 A |
+### 1.2 mincut (routed board m13, IPC-2221 ΔT20 K, 2 oz on all layers, PTH holes counted as vias) — `work/main/m13_mincut.json`
+| Path | Estimated A | | Path | Estimated A |
 |---|---|---|---|---|
-| VBUS J5→Q1/Q3/Q5 | **55.9 (최약)** | | PH_A J7→Q1 / Q2 | 73.8 / 86.3 |
+| VBUS J5→Q1/Q3/Q5 | **55.9 (weakest)** | | PH_A J7→Q1 / Q2 | 73.8 / 86.3 |
 | GND J6→RS1 / RS2 | 98.1 / 106.8 | | PH_B J8→Q3 / Q4 | 75.0 / 87.7 |
 | GND J6→Q6 | 59.5 | | PH_C J9→Q5 / Q6 | 74.9 / 87.7 |
-| SH_A RS1→Q2 / SH_B RS2→Q4 | 187.1 / 187.9 | | BRK_SW J11→Q9 / J11→D4 | 41.9 / 42.2 (목표 ≥30) |
-| GND J6→Q9 소스 | 88.1 | | VBUS J5→J10 | 66.1 |
-- 모든 대전류 경로가 ≥45 A야 (최약 VBUS 55.9 A). 브레이크 경로는 ≥30 A야.
+| SH_A RS1→Q2 / SH_B RS2→Q4 | 187.1 / 187.9 | | BRK_SW J11→Q9 / J11→D4 | 41.9 / 42.2 (target ≥30) |
+| GND J6→Q9 source | 88.1 | | VBUS J5→J10 | 66.1 |
+- All high-current paths are ≥45 A (weakest VBUS 55.9 A). The brake path is ≥30 A.
 
-## 2. 펌웨어 메모
-- **PWM 극성:** EG3112 LIN은 active-high (EG2133은 active-low). TIM1 CH1N–CH3N 출력 극성을 v15b와 반대로 설정해.
-- **데드타임:** TIM1 BDTR 300–400 ns로 시작해서 실측으로 조정해. EG3112 내부 데드타임 약 100 ns와 인터록이 추가로 걸려.
-- **전류 스케일:**
-  - 1 mΩ × 게인 19.7 = **19.2 mV/A**, 오프셋 1.654 V
-  - 범위 약 +80.5 / −81 A, 12비트 ADC 1 LSB ≈ 42 mA
-  - 부팅 시 PWM off 상태에서 오프셋을 보정해.
-  - 2션트 (A/B)이고 C = −(A+B)로 계산해.
-- **엔코더 링크 (RS-422 SSI):**
-  - MT6701 SSI 프레임 24비트: 각도 14비트 + 상태 4비트 + CRC 6비트 (다항식 X^6+X+1).
-  - CSN 하강 에지가 프레임 시작이고, Tclk ≥64 ns 조건이야. 케이블이 있으니 SPI 2–4 MHz부터 시작해.
-  - 상태 비트 (필드 약함/강함, 오버스피드)와 CRC가 틀리면 그 샘플은 버리고, 연속 N회 실패 시 결함으로 처리해.
-  - 메인: U11 SP3490이 CLK 송신 + DO 수신, U12가 CS 송신.
-  - 엔코더 쪽도 SP3490×2로 같은 구성이야. 각 수신단에 120 Ω 종단, PSM712 TVS가 있어.
-- **VBUS 측정:** 100k/5.1k 분압, 비율 0.04853 → ADC 3.3 V가 68.0 V야.
-- **전압 임계값 (제안):**
+## 2. Firmware notes
+- **PWM polarity:** EG3112 LIN is active-high (EG2133 is active-low). Set TIM1 CH1N–CH3N output polarity opposite to v15b.
+- **Dead time:** start with TIM1 BDTR 300–400 ns and adjust after measurement. EG3112 adds about 100 ns of internal dead time and interlocking.
+- **Current scale:**
+  - 1 mΩ × gain 19.7 = **19.2 mV/A**, offset 1.654 V
+  - Range about +80.5 / −81 A, 12-bit ADC 1 LSB ≈ 42 mA
+  - Calibrate the offset at boot with PWM off.
+  - Two shunts (A/B); compute C = −(A+B).
+- **Encoder link (RS-422 SSI):**
+  - MT6701 SSI frame is 24 bits: 14 angle bits + 4 status bits + 6 CRC bits (polynomial X^6+X+1).
+  - The CSN falling edge starts the frame, with Tclk ≥64 ns. Because there is a cable, start SPI at 2–4 MHz.
+  - If status bits (field weak/strong, overspeed) or CRC are wrong, discard that sample; treat consecutive N failures as a fault.
+  - Main: U11 SP3490 transmits CLK and receives DO; U12 transmits CS.
+  - The encoder side uses the same SP3490×2 arrangement. Each receiver has 120 Ω termination and a PSM712 TVS.
+- **VBUS measurement:** 100k/5.1k divider, ratio 0.04853 → ADC 3.3 V is 68.0 V.
+- **Voltage thresholds (proposed):**
 
-  | 항목 | 전압 | ADC 카운트 |
+  | Item | Voltage | ADC counts |
   |---|---|---|
-  | 플럭스 브레이킹 시작 | 55 V | – |
-  | 초퍼 ON | 56 V | 3372 |
-  | 초퍼 OFF (히스테리시스) | 55 V | 3312 |
-  | OV 결함 (PWM 정지, 래치) | 57 V | 3433 |
-  | OV 해제 후 재시작 허용 | 54 V 미만 | 3252 |
+  | Flux braking start | 55 V | – |
+  | Chopper ON | 56 V | 3372 |
+  | Chopper OFF (hysteresis) | 55 V | 3312 |
+  | OV fault (PWM stop, latch) | 57 V | 3433 |
+  | Restart allowed after OV clear | below 54 V | 3252 |
   | UV | 36 V | – |
 
-  - 플럭스 브레이킹은 moteus의 `servo.flux_brake_margin_voltage` 방식이야: max 58 V − 3 V 마진부터 d축 전류로 회생 에너지를 모터에서 소모해.
-  - 초퍼가 DNP일 때 회생 에너지는 플럭스 브레이킹이 유일한 수단이야. 초퍼를 실장하면 두 방식을 같이 써.
-  - SMCJ58A는 VBR 64.4 V min, 클램프 93.6 V야.
-- **초퍼 (실장 시):**
+  - Flux braking follows the moteus `servo.flux_brake_margin_voltage` method: from max 58 V − 3 V margin, dump regenerative energy in the motor with d-axis current.
+  - When the chopper is DNP, flux braking is the only means of handling regenerative energy. If the chopper is populated, use both methods together.
+  - SMCJ58A: VBR 64.4 V min, clamp 93.6 V.
+- **Chopper (if populated):**
   - PB6 TIM4_CH1 PWM, 10–20 kHz
-  - 외부 약 2 Ω 권선저항이면 57 V에서 28.5 A야.
-  - 저항 W 정격에 맞춰 듀티와 시간을 제한해.
+  - With an external winding resistor of about 2 Ω, current at 57 V is 28.5 A.
+  - Limit duty and duration to the resistor watt rating.
 
-## 3. moteus / ODrive에서 가져온 것 (work/ref/ 파일 기준)
-| 항목 | 출처 파일 | 적용 |
+## 3. Taken from moteus / ODrive (based on files in work/ref/)
+| Item | Source file | Applied |
 |---|---|---|
-| 넷타이 켈빈 션트 (션트 양단 NetTie) | moteus r4.11 `h_bridge.kicad_sch` (NetTie_2 l.153/172, 0.5mOhm 션트) | 3920 1 mΩ 션트 + 넷타이 켈빈 풋프린트 (`kelvin.py`) |
-| 부트스트랩 다이오드 BAT41 | moteus `h_bridge.kicad_sch` l.467 (BAT41KFILM) | BAT41ZFILM (D8–D10) |
-| 게이트 저항 3.3 Ω | moteus `h_bridge.kicad_sch` l.1968 | HO/LO 3.3 Ω, 초퍼 R23 3.3 Ω |
-| 다리별 분산 MLCC 벌크 | moteus `bulk_capacitance.kicad_sch` (10uF 50V ×12, l.849…) | 100 V 10 µF 1210 ×12, 다리당 4개를 HS 드레인 옆에 배치 |
-| 전류센스 입력 RC | moteus `current_sense.kicad_sch` (22 Ω / 1000 pF, l.645/731), ODrive v3.5 | 1k/1nF RC (약 160 kHz) |
-| 입력 TVS | moteus `power_input.kicad_sch` (SMBJ33D, SM6T39A l.439) | SMCJ58A 1.5 kW로 상향 |
-| 브레이크 저항 하프브리지/초퍼 | ODrive v3.5 `odrive_v35_sch.txt` (AuxHalfH, AUX_H/AUX_L/AUX_TEMP, l.130–255) | 로우사이드 초퍼 Q9 + 프리휠 D4 + J10/J11 패드 (DNP) |
-| 0.5 mΩ급 저저항 션트 + 증폭 | ODrive v3.5 `odrive_v35_sch.txt` l.744–747, 1094 (500uOhm) | 1 mΩ + 내장 OPA 게인 19.7 |
-| 플럭스 브레이킹 | moteus `moteus_ref.md` l.49–50 (servo.flux_brake_margin_voltage) | 펌웨어 메모 2항 |
-| 바닥면 방열 접촉 | ODrive S1 방열 구조 (`build_main.py` l.174 주석) | TOLL FET 아래 B.Mask 오픈 + 갭패드 |
+| Net-tie Kelvin shunt (NetTie across the shunt) | moteus r4.11 `h_bridge.kicad_sch` (NetTie_2 l.153/172, 0.5mOhm shunt) | 3920 1 mΩ shunt + net-tie Kelvin footprint (`kelvin.py`) |
+| Bootstrap diode BAT41 | moteus `h_bridge.kicad_sch` l.467 (BAT41KFILM) | BAT41ZFILM (D8–D10) |
+| Gate resistor 3.3 Ω | moteus `h_bridge.kicad_sch` l.1968 | HO/LO 3.3 Ω, chopper R23 3.3 Ω |
+| Distributed MLCC bulk per leg | moteus `bulk_capacitance.kicad_sch` (10uF 50V ×12, l.849…) | 100 V 10 µF 1210 ×12, 4 per leg next to the HS drain |
+| Current-sense input RC | moteus `current_sense.kicad_sch` (22 Ω / 1000 pF, l.645/731), ODrive v3.5 | 1k/1nF RC (about 160 kHz) |
+| Input TVS | moteus `power_input.kicad_sch` (SMBJ33D, SM6T39A l.439) | raised to SMCJ58A 1.5 kW |
+| Brake-resistor half-bridge/chopper | ODrive v3.5 `odrive_v35_sch.txt` (AuxHalfH, AUX_H/AUX_L/AUX_TEMP, l.130–255) | low-side chopper Q9 + freewheel D4 + J10/J11 pads (DNP) |
+| 0.5 mΩ-class low-resistance shunt + amplification | ODrive v3.5 `odrive_v35_sch.txt` l.744–747, 1094 (500uOhm) | 1 mΩ + internal OPA gain 19.7 |
+| Flux braking | moteus `moteus_ref.md` l.49–50 (servo.flux_brake_margin_voltage) | firmware notes section 2 |
+| Bottom-side thermal contact | ODrive S1 thermal structure (`build_main.py` l.174 comment) | B.Mask open under TOLL FETs + gap pad |
 
-## 4. 열 가정
-- 손실: 40 A RMS 연속, 20 kHz 기준 48 V에서 22.3 W, 58 V에서 24.5 W.
-- FET당 열 경로 약 8.3 K/W (RthJC 0.4 + 비아 + 1 mm 갭패드).
-- 방열판 Rth_sa ≤1.36 K/W, 주변 40 °C, 방열판 70 °C 기준.
-- 갭패드는 **반드시 절연형**: HS 드레인 = VBUS, LS 드레인 = PH야.
-- B면 FET 영역에는 부품을 두지 마.
+## 4. Thermal assumptions
+- Loss: 40 A RMS continuous, 20 kHz, 22.3 W at 48 V, 24.5 W at 58 V.
+- Thermal path per FET about 8.3 K/W (RthJC 0.4 + vias + 1 mm gap pad).
+- Heatsink Rth_sa ≤1.36 K/W, ambient 40 °C, heatsink 70 °C.
+- The gap pad **must be insulating**: HS drain = VBUS, LS drain = PH.
+- Do not place parts in the B-side FET area.
 
-## 5. DNP 목록 (메인)
-- 브레이크 초퍼 키트, 약 30 A 정격, 부품값 +$1.99/보드:
+## 5. DNP list (main)
+- Brake chopper kit, about 30 A rating, parts +$1.99 per board:
   - Q9 IPT015N10N5
   - D4 SS510C
   - U9 UCC27517
   - R23 3.3 Ω, R24 10k, R25 10k
   - C31 1 µF
-- J10/J11 (12 AWG 패드)은 동박 패드라 BOM에 없어.
-- 엔코더 보드는 DNP 없음.
+- J10/J11 (12 AWG pads) are copper pads and are not in the BOM.
+- The encoder board has no DNP parts.
 
-## 6. 비용 (세트 = 메인 1 + 엔코더 1 + 케이블) — `work/cost_set.out`
-- 부품값: JLC 가격 10개 구간, 2026-11-26 조회.
-- **PCB와 PCBA는 견적 전 추정치야.**
-  - PCB 5장 기준: 메인 100×70 4L 2 oz 전층 약 $140, 엔코더 약 $4.
-  - PCBA: 셋업 $8 + 스텐실 $1.5 + 확장부품 $3/종 + 조인트당 $0.0017.
+## 6. Cost (set = 1 main + 1 encoder + cable) — `work/cost_set.out`
+- Parts cost: JLC prices at the 10-piece tier, queried 2026-11-26.
+- **PCB and PCBA figures are estimates before a quote.**
+  - PCB at 5 boards: main 100×70 4L 2 oz all layers about $140, encoder about $4.
+  - PCBA: setup $8 + stencil $1.5 + extended parts $3 per type + $0.0017 per joint.
 
-| 수량 | 메인 (부품 + PCB + PCBA) | 엔코더 | 케이블 | **세트당** |
+| Quantity | Main (parts + PCB + PCBA) | Encoder | Cable | **Per set** |
 |---|---|---|---|---|
-| 5세트 | $25.38 + $28.00 + $17.49 = $70.87 | $4.26 + $0.80 + $4.40 = $9.46 | $1.20 | **약 $81.5** |
-| 10세트 | $25.38 + $19.00 + $9.04 = $53.42 | $4.26 + $0.60 + $2.25 = $7.11 | $1.20 | **약 $61.7** |
+| 5 sets | $25.38 + $28.00 + $17.49 = $70.87 | $4.26 + $0.80 + $4.40 = $9.46 | $1.20 | **about $81.5** |
+| 10 sets | $25.38 + $19.00 + $9.04 = $53.42 | $4.26 + $0.60 + $2.25 = $7.11 | $1.20 | **about $61.7** |
 
-- 확장부품 종류: 메인 25, 엔코더 4.
-- 미포함: 방열판, 갭패드 ($3–5), 배송·관세, 와이어 패드 수납땜, DNP 초퍼 키트 (+$1.99).
+- Extended part types: main 25, encoder 4.
+- Not included: heatsink, gap pad ($3–5), shipping and duty, hand soldering of wire pads, DNP chopper kit (+$1.99).
 
-## 7. 리스크
-1. **방열:** 방열판 없이 40 A 연속은 불가능해. 갭패드 절연이 불량이면 바로 단락이야.
-2. **크리스털:** OSC_OUT 0.15 mm 넥은 DRC 예외 규칙이야. JLC 공정 안이지만 시제품에서 발진 기동을 확인해.
-3. **TOLL di/dt:** VS 음전압 스파이크와 링잉을 실측해. 필요하면 Rg와 스너버를 조정해.
-4. **CH32 내장 OPA:** 오프셋과 대역폭 사양이 공개되지 않아서 실측이 필요해.
-5. **폴리머 캡 리플:** 고속·고전류 연속에서 정격에 근접해 (최대 26 A RMS). 온도를 실측해.
-6. **역접속 보호 없음:** 커넥터 극성 관리가 필수야. 안티스파크 커넥터를 권장해.
-7. **비용:** PCB와 PCBA는 실견적이 아니라 추정치야.
+## 7. Risks
+1. **Cooling:** 40 A continuous without a heatsink is not possible. If the gap pad insulation fails, the result is an immediate short.
+2. **Crystal:** the OSC_OUT 0.15 mm neck is a DRC exception rule. It is within the JLC process, but confirm oscillation start on the prototype.
+3. **TOLL di/dt:** measure VS negative voltage spikes and ringing. Adjust Rg and the snubber if needed.
+4. **CH32 internal OPA:** offset and bandwidth specs are not published, so measurement is required.
+5. **Polymer cap ripple:** at high speed and high continuous current the rating is approached (max 26 A RMS). Measure temperature.
+6. **No reverse-polarity protection:** connector polarity control is required. An anti-spark connector is recommended.
+7. **Cost:** PCB and PCBA figures are estimates, not actual quotes.
